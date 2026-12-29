@@ -10,7 +10,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **3. Publish**: live at <https://alladdinkumar.github.io/interview-notes/>, rebuilt on every push
 - [ ] **4. Add notes from anywhere**: note page written and tested against a stand-in for GitHub, live test pending
 - [x] **5. draw.io pictures**: a few lines of text become an editable `.drawio` file and its picture
-- [ ] **6. QA-Lead**
+- [x] **6. QA-Lead**: 15 topics
 - [ ] **7. Perf-Testing**
 - [ ] **8. AI**
 - [ ] **9. API-Testing**
@@ -35,11 +35,11 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**11 of 241 topics finished, 97 questions answered** (coding questions counted once).
+**18 of 241 topics finished, 175 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
-|   | QA-Lead | 8 of 15 | 92 |
+| x | QA-Lead | 15 of 15 | 170 |
 |   | Perf-Testing | 0 of 13 | 0 |
 |   | Benchmarking | 0 of 6 | 0 |
 |   | AI | 0 of 12 | 0 |
@@ -66,3 +66,4 @@ pass the checker, so it cannot say something is done when it is not.
 
 - **29 Dec 2026**: Counted the job descriptions. API testing (76%), CI/CD (84%), SQL (34%) and AI had no folder, so they were added.
 - **29 Dec 2026**: Builder, checker, note page and PDFs working. Code font no longer merges `!=` and `<=` into one symbol.
+- **29 Dec 2026**: QA-Lead finished. The link check now decodes a link fully before trusting it, after a security review found a triple-encoded link would pass.
