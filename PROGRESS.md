@@ -7,9 +7,9 @@ pass the checker, so it cannot say something is done when it is not.
 
 - [x] **1. Foundation**: repository, private files ignored, 91 job descriptions counted, plan written
 - [x] **2. Pages and PDFs**: Markdown to web pages and PDFs, checker, tests, proved on a coding topic in three languages
-- [ ] **3. Publish**: public repository, GitHub Pages, automatic build
+- [x] **3. Publish**: live at <https://alladdinkumar.github.io/interview-notes/>, rebuilt on every push
 - [ ] **4. Add notes from anywhere**: note page written and tested against a stand-in for GitHub, live test pending
-- [ ] **5. draw.io pictures**
+- [x] **5. draw.io pictures**: a few lines of text become an editable `.drawio` file and its picture
 - [ ] **6. QA-Lead**
 - [ ] **7. Perf-Testing**
 - [ ] **8. AI**

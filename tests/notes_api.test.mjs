@@ -8,7 +8,8 @@ const source = readFileSync(new URL("../web/notes-api.js", import.meta.url), "ut
 
 function setup(files = {}, { token = "t" } = {}) {
   const calls = [];
-  const store = new Map(token ? [["interview-notes.token", token]] : []);
+  const store = new Map(token ? [["interview-notes.token", token]] : []), session = new Map();
+  const storage = (m) => ({ getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) });
   const sha = (s) => "sha" + s.length + s.slice(-3);
   const reply = (status, body) => ({ ok: status < 400, status, headers: { get: () => null }, json: async () => body });
   const fetch = async (url, opt = {}) => {
@@ -27,10 +28,10 @@ function setup(files = {}, { token = "t" } = {}) {
     return reply(200, { content: Buffer.from(files[path], "utf8").toString("base64"), sha: sha(files[path]) });
   };
   const ctx = { fetch, URL, TextEncoder, TextDecoder, btoa, atob, Uint8Array, encodeURIComponent, console,
-    localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) } };
+    localStorage: storage(store), sessionStorage: storage(session) };
   ctx.window = ctx;
   vm.runInNewContext(source, ctx);
-  return { api: ctx.createNotesApi({ owner: "o", repo: "r", branch: "main" }), files, calls, store };
+  return { api: ctx.createNotesApi({ owner: "o", repo: "r", branch: "main" }), files, calls, store, session };
 }
 
 test("creates a new folder and note, keeping non-English text", async () => {
@@ -91,4 +92,25 @@ test("turns what was typed into a safe path", () => {
   assert.equal(api.path("OS", "TCP/IP: why?"), "OS/TCP-IP- why-.md");
   for (const bad of ["", "../x", "tools", ".github/workflows", "_techniques", "a/../../b", "Data", "site/x"]) assert.throws(() => api.path(bad, "n"), undefined, bad);
   assert.throws(() => api.path("OS", "  "));
+});
+
+test("only opens and saves notes, whatever the link says", async () => {
+  const { api, calls } = setup({ ".github/workflows/pages.yml": "x", "tools/build.py": "x" });
+  for (const bad of [".github/workflows/pages.yml", ".github/x.md", "../other/contents/a.md", "OS/../tools/x.md", "tools/x.md", "OS/a.py", "README.md", "OS//a.md", "_data/x.md"]) {
+    await assert.rejects(api.load(bad), /not a note/, bad);
+    await assert.rejects(api.save(bad, "x", "sha"), /not a note/, bad);
+  }
+  assert.equal(calls.length, 0);
+});
+
+test("a token can be kept for this tab only", () => {
+  const { api, store, session } = setup({}, { token: "" });
+  api.setToken(" abc ", false);
+  assert.ok(api.hasToken());
+  assert.equal(store.size, 0);
+  assert.equal(session.get("interview-notes.token"), "abc");
+  api.setToken("def", true);
+  assert.equal(session.size, 0);
+  api.forgetToken();
+  assert.equal(api.hasToken(), false);
 });

@@ -66,7 +66,7 @@
       const el = document.createElement(h ? `h${Math.max(2, h[1].length)}` : "p"); inline(el, h ? h[2] : line); out.append(el);
     }
   });
-  $("save-token").addEventListener("click", () => { if (!$("token").value.trim()) { say("Paste the token first.", true); return; } api.setToken($("token").value); $("token").value = ""; $("setup").open = false; say("This device can now save notes."); });
+  $("save-token").addEventListener("click", () => { if (!$("token").value.trim()) { say("Paste the token first.", true); return; } api.setToken($("token").value, $("remember").checked); $("token").value = ""; $("setup").open = false; say("This device can now save notes."); });
   $("forget-token").addEventListener("click", () => { api.forgetToken(); say("Token removed from this device."); });
 
   const options = () => $("folders").replaceChildren(...tree.folders.map((f) => { const o = document.createElement("option"); o.value = f; return o; }));

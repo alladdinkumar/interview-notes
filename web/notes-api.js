@@ -13,9 +13,14 @@
 
   window.createNotesApi = ({ owner, repo, branch }) => {
     const base = `https://api.github.com/repos/${owner}/${repo}`;
-    const token = () => { try { return localStorage.getItem(KEY) || ""; } catch { return ""; } };
+    const token = () => { try { return sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || ""; } catch { return ""; } };
     const headers = () => Object.assign({ Accept: "application/vnd.github+json" }, token() ? { Authorization: `Bearer ${token()}` } : {});
-    const url = (path) => `${base}/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
+    // Only notes: never a workflow, a setting, or a path that climbs out of the notes folders.
+    function url(path) {
+      const parts = String(path).split("/");
+      if (parts.length < 2 || !/\.md$/i.test(path) || parts.some((p) => !p.trim() || /^[._]/.test(p) || p.includes("\\")) || RESERVED.has(parts[0].toLowerCase())) throw new Error("That is not a note.");
+      return `${base}/contents/${parts.map(encodeURIComponent).join("/")}`;
+    }
 
     async function call(address, options = {}) {
       try {
@@ -27,8 +32,8 @@
 
     return {
       hasToken: () => Boolean(token()),
-      setToken: (value) => localStorage.setItem(KEY, value.trim()),
-      forgetToken: () => localStorage.removeItem(KEY),
+      setToken(value, remember) { this.forgetToken(); (remember ? localStorage : sessionStorage).setItem(KEY, value.trim()); },
+      forgetToken() { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); },
 
       path(folder, name) {
         const clean = (part) => part.trim().replace(/[\\:*?"<>|\x00-\x1f]/g, "-");

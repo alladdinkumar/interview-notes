@@ -199,3 +199,30 @@ def test_fingerprint_changes_with_the_picture(tmp_path):
     before = build.fingerprint(tmp_path, build.build_site(tmp_path)[0])
     (tmp_path / "Selenium/01-waits/d.svg").write_text("<svg>2</svg>", encoding="utf-8")
     assert build.fingerprint(tmp_path, build.build_site(tmp_path)[0]) != before
+
+
+@pytest.mark.parametrize("link", ["javascript:alert(1)", "java&#10;script:alert(1)", "java&Tab;script:alert(1)", "JaVaScRiPt:alert(1)", "&#106;avascript:alert(1)",
+                                  "&amp;#106;avascript:alert(1)", "data:text/html,x", "vbscript:x", " javascript:alert(1)"])
+def test_no_link_can_run_code(tmp_path, link):
+    make(tmp_path, {"Selenium/x.md": f"[go]({link})\n\n[go2](<{link}>)\n\n[r]\n\n[r]: {link}"})
+    build.build_site(tmp_path)
+    import html as h
+    import re
+    body = page(tmp_path, "selenium/x/index.html").split("<article", 1)[1].split("</article>", 1)[0]
+    for url in re.findall(r'href="([^"]*)"', body):
+        assert not re.match(r"(javascript|data|vbscript):", re.sub(r"[\x00-\x20]", "", h.unescape(url)), re.I), url
+
+
+def test_ordinary_links_still_work(tmp_path):
+    make(tmp_path, {"Selenium/x.md": "[a](https://example.com/a?b=1&c=2#d) [m](mailto:a@b.c) [r](../01-waits/notes.md) [h](#part)"})
+    build.build_site(tmp_path)
+    html = page(tmp_path, "selenium/x/index.html")
+    for want in ('href="https://example.com/a?b=1&amp;c=2#d"', 'href="mailto:a@b.c"', 'href="../01-waits/notes.md"', 'href="#part"'):
+        assert want in html
+
+
+def test_a_note_cannot_show_files_from_other_folders(tmp_path):
+    make(tmp_path, {"Mine/a.md": "{{code: ../_data/jd-priority.json}}\n\n{{diagram: ../../x}}", "Mine/ok.md": "y"})
+    build.build_site(tmp_path)
+    html = page(tmp_path, "mine/a/index.html")
+    assert "no source file" in html and "roles" not in html.split("<article", 1)[1].split("</article>", 1)[0]

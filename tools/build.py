@@ -93,10 +93,11 @@ class _SafeLinks(Treeprocessor):
     def run(self, root):
         for el in root.iter():
             for attr in ("href", "src"):
-                url = el.get(attr)
-                if url and re.match(r"[\s\x00-\x1f]*[a-z][a-z0-9+.\-]*:", H.unescape(url), re.I) \
-                        and not re.match(r"(https?|mailto):", url.strip(), re.I):
-                    el.set(attr, "#")
+                if el.get(attr):
+                    # Browsers drop spaces and control characters before reading the scheme, so do the same first.
+                    url = re.sub(r"[\x00-\x20\x7f-\x9f]+", "", H.unescape(H.unescape(el.get(attr))))
+                    scheme = re.match(r"([^/?#]*?):", url)
+                    el.set(attr, "#" if scheme and scheme.group(1).lower() not in ("http", "https", "mailto") else url)
             if el.tag == "a" and re.match(r"https?:", el.get("href", "")):
                 el.set("rel", "noopener noreferrer")
 
@@ -153,6 +154,12 @@ def code_block(source, filename, status):
 DIRECTIVE = re.compile(r"^\{\{(code|diagram|solution|language-notes)(?::\s*(.+?))?\s*\}\}\s*$")
 
 
+def beside(note, name):
+    """A file in the note's own folder, or None. A note may not reach files anywhere else."""
+    path = (note.code_dir / name).resolve()
+    return path if path.is_relative_to(note.code_dir.resolve()) and path.is_file() else None
+
+
 def expand(note, text):
     """Replace directives with placeholders, returning the text and the HTML for each placeholder."""
     blocks, out, fence = [], [], None
@@ -178,8 +185,8 @@ def expand(note, text):
         where = "/".join(note.folder) + "/" + note.path.name
         if kind == "code":
             filename, _, region = arg.partition("#")
-            path = (note.code_dir / filename).resolve()
-            if not path.is_file() or path.suffix not in CODE_EXT:
+            path = beside(note, filename)
+            if not path or path.suffix not in CODE_EXT:
                 problem(f"{where}: no source file {filename}")
                 continue
             source = read(path)
@@ -192,12 +199,12 @@ def expand(note, text):
             else:
                 put(code_block("\n".join(l for l in source.split("\n") if not REGION.match(l) and "check:" not in l), path.name, code_status(source)))
         elif kind == "diagram":
-            svg, drawio = note.code_dir / f"{arg}.svg", note.code_dir / f"{arg}.drawio"
-            if not svg.is_file():
+            svg, drawio = beside(note, f"{arg}.svg"), beside(note, f"{arg}.drawio")
+            if not svg:
                 problem(f"{where}: no picture {arg}.svg")
                 continue
             put(f'<figure class="diagram"><img src="@@ASSET@@{quote(svg.name)}" alt="{H.escape(arg.replace("-", " "))} diagram">'
-                + (f'<figcaption><a href="@@ASSET@@{quote(drawio.name)}" download>Edit in draw.io</a></figcaption>' if drawio.is_file() else "") + "</figure>")
+                + (f'<figcaption><a href="@@ASSET@@{quote(drawio.name)}" download>Edit in draw.io</a></figcaption>' if drawio else "") + "</figure>")
         elif kind == "solution":
             found = None
             for src in sorted(note.code_dir.glob("*")):
@@ -449,11 +456,13 @@ def add_page():
 <details id="setup"><summary>Set up this device</summary>
 <ol><li>On GitHub open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">New fine-grained token</a>.</li>
 <li>Under Repository access choose <b>Only select repositories</b> and pick <b id="repo-name">this repository</b>.</li>
+<li>Set an expiry of 90 days or less. A lost token then stops working by itself.</li>
 <li>Under Permissions, Repository permissions, set <b>Contents</b> to <b>Read and write</b>.</li>
-<li>Create it, copy it and paste it here. It is kept in this browser only.</li></ol>
+<li>Create it, copy it and paste it here. It is kept in this browser and sent only to GitHub.</li></ol>
 <label>Token <input id="token" type="password" autocomplete="off"></label>
+<label class="check"><input id="remember" type="checkbox" checked> Remember on this device (untick to forget it when this tab closes)</label>
 <div class="tools"><button type="button" id="save-token">Save on this device</button><button type="button" id="forget-token" class="quiet">Remove from this device</button></div>
-<p class="hint">Do not save a token on a shared computer. Use GitHub's editor there.</p></details>"""
+<p class="hint">On a shared computer untick Remember, or use GitHub's editor.</p></details>"""
     return shell("Add a note", "add", "", main, extra='<script src="../assets/notes-api.js"></script><script src="../assets/add.js" defer></script>')
 
 
@@ -515,8 +524,8 @@ def build_site(root, out=None, strict=True):
         write(f"{n.slug}/index.html", note_page(n, notes, sections, order, jd))
         for name in re.findall(r"\{\{diagram:\s*(.+?)\s*\}\}", n.body):
             for ext in (".svg", ".drawio"):
-                src = n.code_dir / (name + ext)
-                if src.is_file():
+                src = beside(n, name + ext)
+                if src:
                     shutil.copy2(src, out / n.slug / src.name)
     for name in order:
         write(f"{slugify(name)}/index.html", section_page(name, notes, sections, order, jd))
