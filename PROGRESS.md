@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**87 of 241 topics finished, 733 questions answered** (coding questions counted once).
+**117 of 241 topics finished, 793 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -48,9 +48,9 @@ pass the checker, so it cannot say something is done when it is not.
 |   | Playwright | 0 of 7 | 0 |
 | x | CI-CD-Cloud | 7 of 7 | 98 |
 |   | SQL-Databases | 0 of 6 | 0 |
-|   | Python-Coding | 11 of 23 | 61 |
-|   | C++-Coding | 11 of 23 | 61 |
-|   | C-Coding | 11 of 23 | 61 |
+|   | Python-Coding | 21 of 23 | 121 |
+|   | C++-Coding | 21 of 23 | 121 |
+|   | C-Coding | 21 of 23 | 121 |
 |   | Python-Language | 0 of 9 | 0 |
 |   | C++-Language | 0 of 10 | 0 |
 |   | C-Language | 0 of 9 | 0 |
