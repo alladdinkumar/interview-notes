@@ -21,7 +21,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **14. Playwright**: 8 topics (core JavaScript was added), all examples run in Python and TypeScript
 - [x] **15. SQL and databases**: 6 topics, every query result in the notes is checked in SQLite
 - [x] **16. Benchmarking**: 6 topics, examples in Python and C++ run on Windows and Linux; fio, iperf3 and perf commands are shown but were not run
-- [ ] **17. Linux-Commands**
+- [x] **17. Linux-Commands**: 7 topics; the shell examples are run with their expected output, those that need Linux on GitHub's machine
 - [ ] **18. Networking**
 - [ ] **19. OS**
 - [ ] **20. Computer-Architecture**
@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**162 of 243 topics finished, 1215 questions answered** (coding questions counted once).
+**169 of 243 topics finished, 1293 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -56,7 +56,7 @@ pass the checker, so it cannot say something is done when it is not.
 |   | C-Language | 0 of 9 | 0 |
 |   | HLD | 0 of 15 | 0 |
 |   | LLD-C++ | 0 of 13 | 0 |
-|   | Linux-Commands | 0 of 7 | 0 |
+| x | Linux-Commands | 7 of 7 | 78 |
 |   | OS | 0 of 9 | 0 |
 |   | Networking | 0 of 10 | 0 |
 |   | Computer-Architecture | 0 of 8 | 0 |
@@ -77,3 +77,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: Playwright finished. Release facts up to version 1.66 were read from playwright.dev. TypeScript files are now really checked, and those marked for Node.js are run.
 - **29 Dec 2026**: SQL-Databases finished. `run_sql.py` compares each query with the result written below it.
 - **29 Dec 2026**: Benchmarking finished.
+- **29 Dec 2026**: Linux-Commands finished. Shell examples now carry their expected output, and the checker compares it.
