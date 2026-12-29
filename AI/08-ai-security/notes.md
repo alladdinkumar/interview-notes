@@ -52,6 +52,11 @@ An agent that has all **three** can be made to leak data: access to **private da
 
 {{code: guard.py#guard}}
 
+Three mistakes that reviews of such code find again and again:
+- **Checking a value that the model supplied.** If the arguments contain `owner`, the model can claim any owner. Look it up.
+- **Checking only a part.** "Ends with @example.com" also accepts `x@evil.example,team@example.com`. Match the whole value.
+- **Filtering Markdown or HTML with a pattern.** There is always one more way to write a link. Escape everything, and create the few allowed links yourself.
+
 ## Interview questions
 ### What is prompt injection? Can it be prevented?
 Text that makes the model follow the attacker's instructions and not the developer's. Filters and good prompts lower the success rate, but nothing removes it, because instructions and data share one channel. So the design must stay safe **even when it succeeds**.
@@ -78,7 +83,7 @@ Checks around the model: input filters, output filters, schema checks, topic lim
 People or tools attack the system on purpose, with a goal, such as "get another customer's address". Automated tools give breadth, and humans give new ideas. It happens before launch, after large changes and regularly. Each successful attack becomes a regression test.
 
 ### How is improper output handling exploited?
-The application trusts generated text. HTML in the answer runs as script in the browser, generated SQL runs on the database, generated paths open files. Treat model output like user input: escape, validate, use parameters.
+The application trusts generated text. HTML in the answer runs as script in the browser, generated SQL runs on the database, generated paths open files. Treat model output like user input: escape, validate, use parameters. The tests use many ways of writing the same link, because a filter usually knows only the common one.
 
 ### Where must a human be in the loop?
 For irreversible, financial, legal, medical or public actions, and when confidence is low. The person must see what will really happen, not the model's summary, and must have time to refuse. Measure how often they do refuse. A rate of 0% often means that nobody reads it.
