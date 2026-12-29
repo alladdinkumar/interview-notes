@@ -24,7 +24,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **17. Linux-Commands**: 7 topics; the shell examples are run with their expected output, those that need Linux on GitHub's machine
 - [x] **18. Networking**: 10 topics, protocols shown with small programs that run
 - [x] **19. OS**: 9 topics, including Windows kernel terms; two C examples run on Linux only
-- [ ] **20. Computer-Architecture**
+- [x] **20. Computer-Architecture**: 8 topics with small simulations of a pipeline, a cache, MESI and branch prediction
 - [ ] **21. HLD**
 - [ ] **22. LLD-C++**
 - [ ] **23. C++-Language**
@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**188 of 243 topics finished, 1497 questions answered** (coding questions counted once).
+**196 of 243 topics finished, 1578 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -59,7 +59,7 @@ pass the checker, so it cannot say something is done when it is not.
 | x | Linux-Commands | 7 of 7 | 78 |
 | x | OS | 9 of 9 | 96 |
 | x | Networking | 10 of 10 | 108 |
-|   | Computer-Architecture | 0 of 8 | 0 |
+| x | Computer-Architecture | 8 of 8 | 81 |
 <!-- topics:end -->
 
 ## Log
@@ -80,3 +80,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: Linux-Commands finished. Shell examples now carry their expected output, and the checker compares it.
 - **29 Dec 2026**: Networking finished, with two new diagrams (life of a TCP connection, from the address bar to the page).
 - **29 Dec 2026**: OS finished. GitHub's Linux run found a timing error in one shell example (it looked at a process before it had started). Repaired.
+- **29 Dec 2026**: Computer-Architecture finished.
