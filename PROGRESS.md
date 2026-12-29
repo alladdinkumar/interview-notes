@@ -13,8 +13,8 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **6. QA-Lead**: 15 topics
 - [x] **7. Perf-Testing**: 13 topics, with a practice server and working JMeter, k6 and Locust scripts
 - [x] **8. AI**: 12 topics, each with an offline example that runs without any paid model
-- [ ] **9. API-Testing**
-- [ ] **10. CI-CD-Cloud**
+- [x] **9. API-Testing**: 7 topics, with a small shop API and a pytest suite that really runs
+- [x] **10. CI-CD-Cloud**: 7 topics. Docker, Kubernetes, Terraform and Jenkins examples were read and their YAML parsed, but not run
 - [ ] **11. Python-Coding, C++-Coding, C-Coding**
 - [ ] **12. Python-Language**
 - [ ] **13. Selenium**
@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**43 of 241 topics finished, 485 questions answered** (coding questions counted once).
+**57 of 241 topics finished, 677 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -43,10 +43,10 @@ pass the checker, so it cannot say something is done when it is not.
 | x | Perf-Testing | 13 of 13 | 157 |
 |   | Benchmarking | 0 of 6 | 0 |
 | x | AI | 12 of 12 | 153 |
-|   | API-Testing | 0 of 7 | 0 |
+| x | API-Testing | 7 of 7 | 94 |
 |   | Selenium | 0 of 9 | 0 |
 |   | Playwright | 0 of 7 | 0 |
-|   | CI-CD-Cloud | 0 of 7 | 0 |
+| x | CI-CD-Cloud | 7 of 7 | 98 |
 |   | SQL-Databases | 0 of 6 | 0 |
 |   | Python-Coding | 1 of 23 | 5 |
 |   | C++-Coding | 1 of 23 | 5 |
@@ -70,3 +70,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: Perf-Testing finished. The JMeter plan, k6 script and Locust file were run against the practice server. All of them found its limit of about 195 orders a second or stayed below it as planned.
 - **29 Dec 2026**: PDF code blocks still merged `<=` into one symbol, and long code left pages half empty. Both fixed, with a test that reads the printed PDF.
 - **29 Dec 2026**: AI finished. MCP facts were read from the 2026-07-28 specification, security lists from the OWASP 2026 LLM list and the agentic list.
+- **29 Dec 2026**: API-Testing and CI-CD-Cloud finished. This computer has no Docker, Kubernetes or Terraform, so those examples are not run. The Python examples are.

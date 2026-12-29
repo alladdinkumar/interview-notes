@@ -2,3 +2,4 @@ Markdown==3.11.3
 Pygments==2.20.0
 playwright
 pytest
+requests
