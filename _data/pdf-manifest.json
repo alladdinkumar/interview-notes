@@ -1,5 +1,13 @@
 {
 "C++-Coding/05-stack/notes.pdf": "1a90dd316c640def52c2",
 "C-Coding/05-stack/notes.pdf": "38cc9c217f58b9f9012c",
-"Python-Coding/05-stack/notes.pdf": "862e83ad7389b1d50b96"
+"Python-Coding/05-stack/notes.pdf": "862e83ad7389b1d50b96",
+"QA-Lead/01-what-industry-wants/notes.pdf": "f476637ab8403136a66f",
+"QA-Lead/02-test-strategy/notes.pdf": "e5e09f347118ed25625f",
+"QA-Lead/03-test-design/notes.pdf": "1ddb98ff2ebaf062053e",
+"QA-Lead/04-framework-design/notes.pdf": "9045e2b804cbf521900a",
+"QA-Lead/05-pyramid-shift-left/notes.pdf": "521309c141f1a5dfd337",
+"QA-Lead/06-defects-rca/notes.pdf": "155256e85eb706edfa7f",
+"QA-Lead/07-metrics-gates/notes.pdf": "f7c98eb39efb7c6fa965",
+"QA-Lead/08-flaky-tests/notes.pdf": "304d84ec9f4e79dbef99"
 }
