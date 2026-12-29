@@ -23,7 +23,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **16. Benchmarking**: 6 topics, examples in Python and C++ run on Windows and Linux; fio, iperf3 and perf commands are shown but were not run
 - [x] **17. Linux-Commands**: 7 topics; the shell examples are run with their expected output, those that need Linux on GitHub's machine
 - [x] **18. Networking**: 10 topics, protocols shown with small programs that run
-- [ ] **19. OS**
+- [x] **19. OS**: 9 topics, including Windows kernel terms; two C examples run on Linux only
 - [ ] **20. Computer-Architecture**
 - [ ] **21. HLD**
 - [ ] **22. LLD-C++**
@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**179 of 243 topics finished, 1401 questions answered** (coding questions counted once).
+**188 of 243 topics finished, 1497 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -57,7 +57,7 @@ pass the checker, so it cannot say something is done when it is not.
 |   | HLD | 0 of 15 | 0 |
 |   | LLD-C++ | 0 of 13 | 0 |
 | x | Linux-Commands | 7 of 7 | 78 |
-|   | OS | 0 of 9 | 0 |
+| x | OS | 9 of 9 | 96 |
 | x | Networking | 10 of 10 | 108 |
 |   | Computer-Architecture | 0 of 8 | 0 |
 <!-- topics:end -->
@@ -79,3 +79,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: Benchmarking finished.
 - **29 Dec 2026**: Linux-Commands finished. Shell examples now carry their expected output, and the checker compares it.
 - **29 Dec 2026**: Networking finished, with two new diagrams (life of a TCP connection, from the address bar to the page).
+- **29 Dec 2026**: OS finished. GitHub's Linux run found a timing error in one shell example (it looked at a process before it had started). Repaired.

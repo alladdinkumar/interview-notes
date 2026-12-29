@@ -27,6 +27,7 @@ timeout 0.2 sleep 5; echo "exit code $?"
 
 # @@ proc
 sleep 30 & pid=$!
+sleep 0.3                               # give it time to start
 grep -E '^(Name|State|Threads)' /proc/$pid/status
 # = Name: sleep
 # = State: S (sleeping)
