@@ -32,7 +32,7 @@ from pygments.lexers import TextLexer, get_lexer_for_filename
 HERE = Path(__file__).resolve().parent.parent
 PRIVATE = {"data", "docs", "tools", "tests", "web", "site", "build", "node_modules", "__pycache__"}
 ROOT_FILES = {"README.md", "PLAN.md", "PROGRESS.md", "CLAUDE.md"}
-CODE_EXT = {".c", ".h", ".cpp", ".hpp", ".py", ".java", ".js", ".ts", ".sh", ".sql", ".yml", ".yaml", ".json", ".jmx", ".txt", ".groovy", ".tf", ".feature", ".robot"}
+CODE_EXT = {".c", ".h", ".cpp", ".hpp", ".py", ".java", ".js", ".ts", ".sh", ".sql", ".yml", ".yaml", ".json", ".jmx", ".txt", ".groovy", ".tf", ".feature", ".robot", ".xml"}
 PRIORITY = {1: "Learn first", 2: "Learn next", 3: "If time allows"}
 
 

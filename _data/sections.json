@@ -4,7 +4,7 @@
  {"folder": "Benchmarking", "title": "Benchmarking", "group": "Lead and performance", "blurb": "Measuring honestly: method, statistics, profilers, disk and network.", "planned": 6},
  {"folder": "AI", "title": "AI, LLM, RAG and Agents", "group": "AI", "blurb": "How LLM systems work, how to test them, and how to use them in QA.", "planned": 12},
  {"folder": "API-Testing", "title": "API Testing", "group": "Automation", "blurb": "HTTP, authentication, contracts, mocking and a pytest framework.", "planned": 7},
- {"folder": "Selenium", "title": "Selenium", "group": "Automation", "blurb": "WebDriver, waits, page objects, Grid, plus Java and mobile.", "planned": 9},
+ {"folder": "Selenium", "title": "Selenium", "group": "Automation", "blurb": "WebDriver, waits, page objects, Grid, plus Java and mobile.", "planned": 10},
  {"folder": "Playwright", "title": "Playwright", "group": "Automation", "blurb": "Locators, fixtures, network control, tracing and TypeScript.", "planned": 7},
  {"folder": "CI-CD-Cloud", "title": "CI/CD, Containers and Cloud", "group": "Automation", "blurb": "Git, pipelines, Docker, Kubernetes, AWS and infrastructure as code.", "planned": 7},
  {"folder": "SQL-Databases", "title": "SQL and Databases", "group": "Automation", "blurb": "Joins, windows, indexes, transactions, NoSQL and data pipeline testing.", "planned": 6},

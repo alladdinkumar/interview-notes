@@ -1,0 +1,20 @@
+services:
+  hub:
+    image: selenium/hub:4.55.0            # a fixed version, never "latest"
+    ports: ["127.0.0.1:4444:4444"]        # not reachable from outside
+  chrome:
+    image: selenium/node-chrome:4.55.0
+    shm_size: 2gb                         # Chrome crashes with the default of 64 MB
+    depends_on: [hub]
+    environment:
+      SE_EVENT_BUS_HOST: hub
+      SE_NODE_MAX_SESSIONS: 2
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+    deploy:
+      replicas: 3                         # 3 nodes with 2 sessions = 6 tests at once
+  firefox:
+    image: selenium/node-firefox:4.55.0
+    shm_size: 2gb
+    depends_on: [hub]
+    environment:
+      SE_EVENT_BUS_HOST: hub

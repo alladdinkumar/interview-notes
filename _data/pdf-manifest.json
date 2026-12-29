@@ -130,5 +130,15 @@
 "QA-Lead/12-agile-estimation/notes.pdf": "15bae27aebbd2f532c6c",
 "QA-Lead/13-leadership-people/notes.pdf": "ccf8e64a4aa050ace6d3",
 "QA-Lead/14-behavioural-stories/notes.pdf": "d09cdd60034253d293c7",
-"QA-Lead/15-scenario-questions/notes.pdf": "d810ba093812eb64f386"
+"QA-Lead/15-scenario-questions/notes.pdf": "d810ba093812eb64f386",
+"Selenium/01-architecture/notes.pdf": "5e5c02bc5b8480ac9010",
+"Selenium/02-locators/notes.pdf": "91af94e5995023764061",
+"Selenium/03-waits/notes.pdf": "e0a253cc69b0ae62cca7",
+"Selenium/04-page-objects/notes.pdf": "1d0b883545b37b383f47",
+"Selenium/05-pytest-framework/notes.pdf": "8cf3ca9abbf9eaadf108",
+"Selenium/06-grid/notes.pdf": "a0dc7ef15d40242273b5",
+"Selenium/07-hard-interactions/notes.pdf": "afec3fdb0b0ea67a57a6",
+"Selenium/08-java-core/notes.pdf": "5984da9ad7c3dc22ffa4",
+"Selenium/09-java-testng/notes.pdf": "666870802a3dc84525e0",
+"Selenium/10-mobile-appium/notes.pdf": "4a1c601df05ad30fafb1"
 }

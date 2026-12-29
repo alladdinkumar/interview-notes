@@ -1,0 +1,14 @@
+<html lang="en"><head><meta charset="utf-8"><title>Products</title><link rel="icon" href="data:,">
+<style>body{font:16px sans-serif;max-width:640px;margin:24px auto} li{margin:8px 0} label{display:block;margin:8px 0}
+.menu ul{display:none} .menu:hover ul{display:block} .box{border:1px solid #888;padding:12px;margin:8px;width:120px}</style></head><body><header><h1>Products</h1>Cart: <span data-testid="cart-count">0</span></header>
+<label>Search <input type="search" name="q"></label><ul id="products"><li class="product" data-id="1"><h3>Book</h3><span class="price">₹250</span> <button>Add to cart</button></li><li class="product" data-id="2"><h3>Pen</h3><span class="price">₹40</span> <button>Add to cart</button></li><li class="product" data-id="3"><h3>Bag</h3><span class="price">₹1200</span> <button>Add to cart</button></li><li class="product" data-id="4"><h3>Notebook</h3><span class="price">₹90</span> <button>Add to cart</button></li></ul>
+<script>
+let all = [], cart = 0;
+const draw = items => document.querySelector('#products').innerHTML = items.map(p =>
+  `<li class="product" data-id="${p.id}"><h3>${p.name}</h3><span class="price">₹${p.price}</span> <button>Add to cart</button></li>`).join('');
+fetch('/api/products').then(r => r.json()).then(items => { all = items; draw(all); document.querySelector('.spinner').remove(); });
+document.querySelector('#products').onclick = e => { if (e.target.tagName === 'BUTTON')
+  setTimeout(() => document.querySelector('[data-testid=cart-count]').textContent = ++cart, 150); };
+document.querySelector('[name=q]').oninput = e => setTimeout(() =>      // draws NEW elements: old ones are stale
+  draw(all.filter(p => p.name.toLowerCase().includes(e.target.value.toLowerCase()))), 200);
+</script></body></html>

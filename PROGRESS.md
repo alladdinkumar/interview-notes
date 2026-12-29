@@ -17,7 +17,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **10. CI-CD-Cloud**: 7 topics. Docker, Kubernetes, Terraform and Jenkins examples were read and their YAML parsed, but not run
 - [x] **11. Python-Coding, C++-Coding, C-Coding**
 - [x] **12. Python-Language**: 9 topics, including a quiz whose outputs are checked by a script
-- [ ] **13. Selenium**
+- [x] **13. Selenium**: 10 topics (core Java was added) with a practice shop. Python and Java examples run in Chrome, the suite also through a real Grid. The Docker file and the Appium example were not run
 - [ ] **14. Playwright**
 - [ ] **15. SQL-Databases**
 - [ ] **16. Benchmarking**
@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**132 of 241 topics finished, 914 questions answered** (coding questions counted once).
+**142 of 242 topics finished, 1018 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -44,7 +44,7 @@ pass the checker, so it cannot say something is done when it is not.
 |   | Benchmarking | 0 of 6 | 0 |
 | x | AI | 12 of 12 | 153 |
 | x | API-Testing | 7 of 7 | 94 |
-|   | Selenium | 0 of 9 | 0 |
+| x | Selenium | 10 of 10 | 104 |
 |   | Playwright | 0 of 7 | 0 |
 | x | CI-CD-Cloud | 7 of 7 | 98 |
 |   | SQL-Databases | 0 of 6 | 0 |
@@ -73,3 +73,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: API-Testing and CI-CD-Cloud finished. This computer has no Docker, Kubernetes or Terraform, so those examples are not run. The Python examples are.
 - **29 Dec 2026**: The 23 coding techniques are finished in Python, C++ and C. Every solution has a small test and runs here and on GitHub. Python versions are also compared with slow, simple versions on random input.
 - **29 Dec 2026**: Python-Language finished. Version facts were read from python.org, including that the new garbage collector of 3.14 was taken back.
+- **29 Dec 2026**: Selenium finished. Two real problems turned up while testing the examples and are now in the notes: Chrome's leaked-password warning swallows a click, and a BiDi session closes dialogs by itself.

@@ -3,3 +3,4 @@ Pygments==2.20.0
 playwright
 pytest
 requests
+selenium
