@@ -32,6 +32,9 @@ Preemptive: the kernel takes the CPU away after a time. Cooperative: the task gi
 ### How does Linux schedule normal tasks?
 Each has a virtual running time, which grows more slowly with higher weight. The one that has received least gets its turn. EEVDF adds a virtual deadline, so tasks that need quick reactions are served earlier.
 
+### What is the convoy effect?
+With first come, first served, one long job holds up many short ones behind it, and the average waiting time rises sharply. The same happens behind a lock that is held for long, or in a queue of requests with one slow one. Remedy: time slices, separate queues for short and long work.
+
 ### What is starvation, and what helps?
 A task never gets its turn because more important ones always arrive. Ageing helps: priority grows with waiting time.
 

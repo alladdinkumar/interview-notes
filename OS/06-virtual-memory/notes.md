@@ -32,11 +32,20 @@ Three reasons: **isolation**, **simple view** (every program thinks it has the m
 ### How does paging work? What is a page table?
 The address is divided into page number and offset. The table gives the frame for the page number, with rights: read, write, execute. With 48 bits there are four levels, so empty areas need no table.
 
+### Paging or segmentation?
+Paging: blocks of **fixed** size, invisible to the program, wastes only the end of the last page (internal fragmentation). Segmentation: blocks of **different** size by meaning, such as code, data, stack, and leaves gaps that do not fit (external fragmentation). Today's systems use paging. On 64-bit x86 segmentation is practically switched off.
+
+### What is demand paging?
+A page only gets real memory at the **first access**. That is why programs start quickly, and why the first run in a benchmark is slower: it contains the page faults.
+
 ### What happens at a page fault?
 The CPU jumps into the kernel. Is the address allowed? No: SIGSEGV. Yes: take a free frame, fill it (zeros, from file, from swap, or a copy at copy on write), enter it, and repeat the instruction.
 
 ### What is the TLB, and why does it matter for performance?
 A small cache for translations. A miss costs up to four memory accesses. Programs that jump around in a lot of memory suffer. Remedy: huge pages, better locality. `perf stat -e dTLB-load-misses`.
+
+### What is a TLB shootdown?
+If a mapping changes, every core that runs this process must delete its old translation. The kernel interrupts them for this. With many threads and frequent `mmap` and `munmap` this costs noticeable time: visible as many inter-processor interrupts.
 
 ### What is thrashing?
 The working sets are larger than RAM, so pages go out that are needed again at once. CPU low, disk busy, everything stands still. Remedy: fewer processes, more RAM, not more CPU.

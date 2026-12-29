@@ -48,6 +48,9 @@ Yes, if it takes a normal mutex twice, for example through a function that calls
 ### Can a deadlock happen without locks?
 Yes: two services that call each other synchronously with full thread pools, two processes that write into full pipes, an `async` program that waits synchronously for its own loop.
 
+### What is the banker's algorithm?
+Avoidance: each process says in advance how much it needs **at most**. A request is granted only if the system stays in a **safe state**, meaning there is an order in which all can finish. Example: 10 units, 7 lent, 3 free. If one process needs at most 3 more, it can finish and return its units, then the next: safe. In real systems it is rarely used, as nobody knows the maximum in advance. Systems use a lock order and time limits instead.
+
 ### Deadlock detection or prevention?
 Prevention for own code, as it is simple with a rule. Detection where the order cannot be known, as in databases.
 

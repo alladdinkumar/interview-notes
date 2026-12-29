@@ -28,14 +28,14 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **21. HLD**: 16 topics, each design with a draw.io file, the order of drawing with what to say, and code for its core
 - [x] **22. LLD-C++**: 14 topics, each class design with a diagram and a complete C++ program that checks itself
 - [x] **23. C++-Language**: 10 topics with programs that check themselves, two pictures (vtable, control block)
-- [ ] **24. C-Language**
+- [x] **24. C-Language**: 9 topics with programs that check themselves, two pictures (memory layout, padding)
 - [ ] **25. Priority board**
 - [ ] **26. Final check**
 
 ## Topics
 
 <!-- topics:start -->
-**236 of 245 topics finished, 1991 questions answered** (coding questions counted once).
+**245 of 245 topics finished, 2100 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -53,13 +53,13 @@ pass the checker, so it cannot say something is done when it is not.
 | x | C-Coding | 23 of 23 | 135 |
 | x | Python-Language | 9 of 9 | 107 |
 | x | C++-Language | 10 of 10 | 122 |
-|   | C-Language | 0 of 9 | 0 |
+| x | C-Language | 9 of 9 | 102 |
 | x | HLD | 16 of 16 | 158 |
 | x | LLD-C++ | 14 of 14 | 133 |
 | x | Linux-Commands | 7 of 7 | 78 |
-| x | OS | 9 of 9 | 96 |
+| x | OS | 9 of 9 | 101 |
 | x | Networking | 10 of 10 | 108 |
-| x | Computer-Architecture | 8 of 8 | 81 |
+| x | Computer-Architecture | 8 of 8 | 83 |
 <!-- topics:end -->
 
 ## Log
@@ -84,3 +84,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: HLD finished. One topic more than planned: shorter answers for ten further designs.
 - **29 Dec 2026**: LLD-C++ finished. One topic more than planned: vending machine, ATM and tic-tac-toe.
 - **29 Dec 2026**: C++-Language finished, with a hand-built vtable and a hand-built `shared_ptr` as practice.
+- **29 Dec 2026**: C-Language finished: all planned topics are written. Compared OS, networking, architecture and C with common question lists from the web and added what was missing: segmentation, demand paging, banker's algorithm, convoy effect, TLB shootdown, rules of coherence.

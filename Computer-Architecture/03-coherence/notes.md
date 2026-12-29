@@ -24,6 +24,12 @@ Each thread counts only its **own** counter. In the first layout they lie in the
 ### What problem does cache coherence solve?
 Core 1 changes x in its cache, core 2 still has the old value. Without a protocol both would work with different values for the same address.
 
+### Which two rules must a coherent system fulfil?
+**Write propagation**: a written value becomes visible to the other cores at some point. **Write serialisation**: all cores see the writes to **one** address in the same order. The order between different addresses is not part of this, that is the memory model.
+
+### How would you validate a coherence protocol?
+Many cores write and read few addresses at random, deliberately in the same cache lines, and a checker compares with a simple model. Plus **litmus tests**: tiny programs for two to four cores whose permitted results are known. Count which transitions between states were seen, since a rare transition that never ran is untested. Mix in evictions, DMA and changes of frequency.
+
 ### Explain MESI.
 **M**: only here, changed, memory is old. **E**: only here, unchanged, so writing needs no message. **S**: several may have it, only reading. **I**: not valid. Writing on S sends an invalidation to all others.
 
