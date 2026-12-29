@@ -16,3 +16,6 @@ build/
 # Private material never goes in a public repository
 Data/
 *.local.md
+reports/
+test-results/
+playwright-report/

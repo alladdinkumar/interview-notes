@@ -4,3 +4,4 @@ playwright
 pytest
 requests
 selenium
+pytest-playwright

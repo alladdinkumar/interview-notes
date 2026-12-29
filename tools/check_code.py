@@ -4,6 +4,7 @@ A file says in its first lines when it is special:
     check: linux    run only on Linux (it uses Linux system calls)
     check: syntax   needs a browser, server or package, so only its syntax is checked
     check: none     a fragment that is not a program
+    check: node     a .js or .ts file that Node.js can run by itself
 """
 import os
 import re
@@ -15,6 +16,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+TS_TO_JS = ("const m = require('node:module'), t = require('node:fs').readFileSync(0, 'utf8');"
+            "process.stdout.write(m.stripTypeScriptTypes(t, {mode: 'transform'}))")
 WARN = ["-Wall", "-Wextra", "-O1", "-pthread"]
 
 
@@ -29,13 +32,21 @@ def run(args, cwd=None, timeout=60, env=None, text_in=None):
 
 def check(path):
     head = "\n".join(path.read_text(encoding="utf-8").split("\n")[:12])
-    m = re.search(r"check:\s*(syntax|none|linux)", head)
+    m = re.search(r"check:\s*(syntax|none|linux|node)", head)
     kind = m.group(1) if m else "run"
     if kind == "none":
         return "skipped", ""
-    if path.suffix in (".js", ".ts"):                       # test scripts for k6 and Playwright, which need a server or browser
-        node = [shutil.which("node") or "node", "--check", "--input-type=module" + ("-typescript" if path.suffix == ".ts" else ""), "-"]
-        code, out = run(node, text_in=path.read_text(encoding="utf-8"))
+    if path.suffix in (".js", ".ts"):                       # most need k6 or a browser, so only those marked "run" are run
+        node = shutil.which("node") or "node"
+        if kind == "node":
+            code, out = run([node, path.name], cwd=path.parent)
+            return ("ran", "") if code == 0 else ("FAILED", out)
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".ts":
+            code, text = run([node, "--no-warnings", "-e", TS_TO_JS], text_in=text)
+            if code:
+                return "FAILED", text
+        code, out = run([node, "--no-warnings", "--check", "--input-type=module", "-"], text_in=text)
         return ("syntax", "") if code == 0 else ("FAILED", out)
     if path.suffix == ".sh":
         code, out = run([shutil.which("bash") or "bash", "-n"], text_in=path.read_text(encoding="utf-8"))

@@ -133,6 +133,8 @@ def regions(text):
 
 
 def code_status(text, suffix):
+    if re.search(r"check:\s*node", text[:400]):
+        return "Run and tested"
     if suffix not in (".c", ".cpp", ".py"):                  # only these are run by tools/check_code.py
         return "Syntax checked" if suffix in (".js", ".ts", ".sh") else ""
     head = "\n".join(text.split("\n")[:12])

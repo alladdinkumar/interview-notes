@@ -18,7 +18,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **11. Python-Coding, C++-Coding, C-Coding**
 - [x] **12. Python-Language**: 9 topics, including a quiz whose outputs are checked by a script
 - [x] **13. Selenium**: 10 topics (core Java was added) with a practice shop. Python and Java examples run in Chrome, the suite also through a real Grid. The Docker file and the Appium example were not run
-- [ ] **14. Playwright**
+- [x] **14. Playwright**: 8 topics (core JavaScript was added), all examples run in Python and TypeScript
 - [ ] **15. SQL-Databases**
 - [ ] **16. Benchmarking**
 - [ ] **17. Linux-Commands**
@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**142 of 242 topics finished, 1018 questions answered** (coding questions counted once).
+**150 of 243 topics finished, 1093 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -45,7 +45,7 @@ pass the checker, so it cannot say something is done when it is not.
 | x | AI | 12 of 12 | 153 |
 | x | API-Testing | 7 of 7 | 94 |
 | x | Selenium | 10 of 10 | 104 |
-|   | Playwright | 0 of 7 | 0 |
+| x | Playwright | 8 of 8 | 75 |
 | x | CI-CD-Cloud | 7 of 7 | 98 |
 |   | SQL-Databases | 0 of 6 | 0 |
 | x | Python-Coding | 23 of 23 | 135 |
@@ -74,3 +74,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: The 23 coding techniques are finished in Python, C++ and C. Every solution has a small test and runs here and on GitHub. Python versions are also compared with slow, simple versions on random input.
 - **29 Dec 2026**: Python-Language finished. Version facts were read from python.org, including that the new garbage collector of 3.14 was taken back.
 - **29 Dec 2026**: Selenium finished. Two real problems turned up while testing the examples and are now in the notes: Chrome's leaked-password warning swallows a click, and a BiDi session closes dialogs by itself.
+- **29 Dec 2026**: Playwright finished. Release facts up to version 1.66 were read from playwright.dev. TypeScript files are now really checked, and those marked for Node.js are run.

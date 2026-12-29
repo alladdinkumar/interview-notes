@@ -124,7 +124,7 @@ file) and `tools/export_diagrams.py` (make its picture). Include blank templates
 | 11 | C-Coding, C++-Coding, Python-Coding | the same techniques in all three (below) |
 | 12 | Python-Language | core, functions and decorators, OOP, iterators and generators, memory, concurrency, errors and files, pytest, tricky output |
 | 13 | Selenium | architecture, locators, waits, page objects, framework with pytest, Grid, hard interactions, core Java, Java with TestNG, mobile with Appium |
-| 14 | Playwright | architecture, locators and auto-wait, pytest fixtures, network and API, parallel and tracing, comparison with Selenium and Cypress, TypeScript |
+| 14 | Playwright | architecture, locators and auto-wait, pytest fixtures, network and API, parallel and tracing, comparison with Selenium and Cypress, TypeScript, core JavaScript |
 | 15 | SQL-Databases | queries and joins, window functions, indexes and plans, transactions, NoSQL, testing data pipelines |
 | 16 | Benchmarking | method and statistics, microbenchmarks, CPU profiling, memory, disk and network, regression detection |
 | 17 | Linux-Commands | files and text, processes, networking, performance triage, scripting, logs and services, scenarios |
