@@ -4,6 +4,7 @@ A file says in its first lines when it is special:
     check: linux    run only on Linux (it uses Linux system calls)
     check: syntax   needs a browser, server or package, so only its syntax is checked
     check: none     a fragment that is not a program
+    check: bash     a .sh file that can be run by itself. Lines "# = text" are its expected output (* fits anything)
     check: node     a .js or .ts file that Node.js can run by itself
 """
 import os
@@ -30,9 +31,46 @@ def run(args, cwd=None, timeout=60, env=None, text_in=None):
     return p.returncode, (p.stdout + p.stderr).strip()
 
 
+def with_markers(text):
+    """Puts a marker into the script after each piece that has expected output below it."""
+    script, expected, block = ["PATH=/usr/bin:$PATH; export LC_ALL=C"], [], []
+    for line in text.split("\n") + [""]:
+        if line.startswith("# = "):
+            block.append(" ".join(line[4:].split()))
+            continue
+        if block:
+            script.append("echo '@@checked'")
+            expected.append(block)
+            block = []
+        script.append(line)
+    return "\n".join(script), expected
+
+
+def compare_output(output, expected):
+    """Says what is wrong, or nothing. "*" in an expected line fits anything."""
+    pieces = [[" ".join(line.split()) for line in p.strip().split("\n")] for p in output.split("@@checked\n")]
+    if len(pieces) <= len(expected):
+        return f"the script ended early, after {len(pieces) - 1} of {len(expected)} checks"
+    for got, want in zip(pieces, expected):
+        fits = len(got) == len(want) and all(re.fullmatch(re.escape(w).replace(r"\*", ".*"), g) for g, w in zip(got, want))
+        if not fits:
+            return f"got {got}, expected {want}"
+    return ""
+
+
+def run_shell(path):
+    script, expected = with_markers(path.read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as folder:
+        file = Path(folder) / "example.sh"
+        file.write_text(script, encoding="utf-8", newline="\n")
+        p = subprocess.run([shutil.which("bash") or "bash", file.as_posix()], capture_output=True, encoding="utf-8", errors="replace", timeout=60)
+    problem = compare_output(p.stdout, expected) or (f"exit code {p.returncode}" if p.returncode else "") or ("" if expected else "checks nothing")
+    return ("FAILED", problem + "\n" + p.stderr.strip()) if problem else ("ran", "")
+
+
 def check(path):
     head = "\n".join(path.read_text(encoding="utf-8").split("\n")[:12])
-    m = re.search(r"check:\s*(syntax|none|linux|node)", head)
+    m = re.search(r"check:\s*(syntax|none|linux|node|bash)", head)
     kind = m.group(1) if m else "run"
     if kind == "none":
         return "skipped", ""
@@ -49,6 +87,8 @@ def check(path):
         code, out = run([node, "--no-warnings", "--check", "--input-type=module", "-"], text_in=text)
         return ("syntax", "") if code == 0 else ("FAILED", out)
     if path.suffix == ".sh":
+        if kind == "bash" or (kind == "linux" and sys.platform == "linux"):
+            return run_shell(path)
         code, out = run([shutil.which("bash") or "bash", "-n"], text_in=path.read_text(encoding="utf-8"))
         return ("syntax", "") if code == 0 else ("FAILED", out)
     if path.suffix == ".py":

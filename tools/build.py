@@ -133,8 +133,10 @@ def regions(text):
 
 
 def code_status(text, suffix):
-    if re.search(r"check:\s*node", text[:400]):
+    if re.search(r"check:\s*(node|bash)", text[:400]):
         return "Run and tested"
+    if suffix == ".sh" and re.search(r"check:\s*linux", text[:400]):
+        return "Run and tested on Linux"
     if suffix == ".sql" and "checked: sqlite" in text[:400]:     # by SQL-Databases/run_sql.py
         return "Run and tested on SQLite"
     if suffix not in (".c", ".cpp", ".py"):                  # only these are run by tools/check_code.py

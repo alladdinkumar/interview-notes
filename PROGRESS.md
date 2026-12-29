@@ -20,7 +20,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **13. Selenium**: 10 topics (core Java was added) with a practice shop. Python and Java examples run in Chrome, the suite also through a real Grid. The Docker file and the Appium example were not run
 - [x] **14. Playwright**: 8 topics (core JavaScript was added), all examples run in Python and TypeScript
 - [x] **15. SQL and databases**: 6 topics, every query result in the notes is checked in SQLite
-- [ ] **16. Benchmarking**
+- [x] **16. Benchmarking**: 6 topics, examples in Python and C++ run on Windows and Linux; fio, iperf3 and perf commands are shown but were not run
 - [ ] **17. Linux-Commands**
 - [ ] **18. Networking**
 - [ ] **19. OS**
@@ -76,3 +76,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: Selenium finished. Two real problems turned up while testing the examples and are now in the notes: Chrome's leaked-password warning swallows a click, and a BiDi session closes dialogs by itself.
 - **29 Dec 2026**: Playwright finished. Release facts up to version 1.66 were read from playwright.dev. TypeScript files are now really checked, and those marked for Node.js are run.
 - **29 Dec 2026**: SQL-Databases finished. `run_sql.py` compares each query with the result written below it.
+- **29 Dec 2026**: Benchmarking finished.
