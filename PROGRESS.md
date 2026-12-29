@@ -26,7 +26,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **19. OS**: 9 topics, including Windows kernel terms; two C examples run on Linux only
 - [x] **20. Computer-Architecture**: 8 topics with small simulations of a pipeline, a cache, MESI and branch prediction
 - [x] **21. HLD**: 16 topics, each design with a draw.io file, the order of drawing with what to say, and code for its core
-- [ ] **22. LLD-C++**
+- [x] **22. LLD-C++**: 14 topics, each class design with a diagram and a complete C++ program that checks itself
 - [ ] **23. C++-Language**
 - [ ] **24. C-Language**
 - [ ] **25. Priority board**
@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**212 of 244 topics finished, 1736 questions answered** (coding questions counted once).
+**226 of 245 topics finished, 1869 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -55,7 +55,7 @@ pass the checker, so it cannot say something is done when it is not.
 |   | C++-Language | 0 of 10 | 0 |
 |   | C-Language | 0 of 9 | 0 |
 | x | HLD | 16 of 16 | 158 |
-|   | LLD-C++ | 0 of 13 | 0 |
+| x | LLD-C++ | 14 of 14 | 133 |
 | x | Linux-Commands | 7 of 7 | 78 |
 | x | OS | 9 of 9 | 96 |
 | x | Networking | 10 of 10 | 108 |
@@ -82,3 +82,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: OS finished. GitHub's Linux run found a timing error in one shell example (it looked at a process before it had started). Repaired.
 - **29 Dec 2026**: Computer-Architecture finished.
 - **29 Dec 2026**: HLD finished. One topic more than planned: shorter answers for ten further designs.
+- **29 Dec 2026**: LLD-C++ finished. One topic more than planned: vending machine, ATM and tic-tac-toe.
