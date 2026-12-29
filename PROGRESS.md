@@ -8,13 +8,13 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **1. Foundation**: repository, private files ignored, 91 job descriptions counted, plan written
 - [x] **2. Pages and PDFs**: Markdown to web pages and PDFs, checker, tests, proved on a coding topic in three languages
 - [x] **3. Publish**: live at <https://alladdinkumar.github.io/interview-notes/>, rebuilt on every push
-- [ ] **4. Add notes from anywhere**: note page written and tested against a stand-in for GitHub, live test pending
+- [x] **4. Add notes from anywhere**: a trial note sent with the same GitHub request as the page got its web page and PDF on the live site, and was removed again. The page itself still has to be used once with your own token on each device
 - [x] **5. draw.io pictures**: a few lines of text become an editable `.drawio` file and its picture
-- [x] **6. QA-Lead**: 15 topics
+- [x] **6. QA-Lead**: 16 topics, accessibility was added in step 25
 - [x] **7. Perf-Testing**: 13 topics, with a practice server and working JMeter, k6 and Locust scripts
 - [x] **8. AI**: 12 topics, each with an offline example that runs without any paid model
-- [x] **9. API-Testing**: 7 topics, with a small shop API and a pytest suite that really runs
-- [x] **10. CI-CD-Cloud**: 7 topics. Docker, Kubernetes, Terraform and Jenkins examples were read and their YAML parsed, but not run
+- [x] **9. API-Testing**: 8 topics, with a small shop API and a pytest suite that really runs
+- [x] **10. CI-CD-Cloud**: 8 topics. Docker, Kubernetes, Terraform and Jenkins examples were read and their YAML parsed, but not run
 - [x] **11. Python-Coding, C++-Coding, C-Coding**
 - [x] **12. Python-Language**: 9 topics, including a quiz whose outputs are checked by a script
 - [x] **13. Selenium**: 10 topics (core Java was added) with a practice shop. Python and Java examples run in Chrome, the suite also through a real Grid. The Docker file and the Appium example were not run
@@ -30,7 +30,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **23. C++-Language**: 10 topics with programs that check themselves, two pictures (vtable, control block)
 - [x] **24. C-Language**: 9 topics with programs that check themselves, two pictures (memory layout, padding)
 - [x] **25. Priority board**: front page table by demand, main notes first, and three topics added that job descriptions ask for
-- [ ] **26. Final check**
+- [x] **26. Final check**: build from a fresh copy, all code on Windows and Linux, links, phone width, PDFs, privacy search
 
 ## Topics
 
@@ -62,6 +62,16 @@ pass the checker, so it cannot say something is done when it is not.
 | x | Computer-Architecture | 8 of 8 | 83 |
 <!-- topics:end -->
 
+## Shown in the notes but not run
+
+These need software that this computer does not have. Each note says so beside the example.
+
+- Docker, Kubernetes, Terraform and Jenkins files, and the Docker file for Selenium Grid
+- Mobile tests with Appium
+- The Kafka example with a real broker (its rules are tested with a small model instead)
+- The Redis script and the PostgreSQL statements in the design folders (the other SQL is checked in SQLite)
+- The kernel test (KUnit), the axe accessibility test, fio, iperf3 and perf commands
+
 ## Log
 
 - **29 Dec 2026**: Counted the job descriptions. API testing (76%), CI/CD (84%), SQL (34%) and AI had no folder, so they were added.
@@ -87,3 +97,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: C-Language finished: all planned topics are written. Compared OS, networking, architecture and C with common question lists from the web and added what was missing: segmentation, demand paging, banker's algorithm, convoy effect, TLB shootdown, rules of coherence.
 - **29 Dec 2026**: Priority board corrected: it often named side notes first, and a note showed the highest percentage of any of its tags. Now the main topic counts. The board also showed gaps, so Kafka, Go and accessibility were added.
 - **29 Dec 2026**: Final check so far: 268 pages fit a phone, no broken link among 14,683, a fresh copy builds the same site. Found and fixed: aligned table columns did not show on the web pages. The k6 stress profile was run and its result written into the note.
+- **29 Dec 2026**: Final check finished: 271 pages fit a phone, 14,888 internal links work, 245 PDFs with 887 pages have no cut or empty page. Adding a note was tested on the live site.

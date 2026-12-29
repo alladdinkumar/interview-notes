@@ -15,8 +15,9 @@ Create, redirect, optional alias and expiry, statistics. 100 million new per day
 
 ### API and data
 ```
-POST /links      {"url": "https://…", "alias": "sale", "expires": "2027-01-01"}   -> 201 {"short": "https://s.example/3D7"}
-GET  /3D7                                                                       -> 302 Location: https://…
+POST /links   {"url": "https://…", "alias": "sale", "expires": "2027-01-01"}
+              -> 201 {"short": "https://s.example/3D7"}
+GET  /3D7     -> 302 Location: https://…
 table links: code (key), url, owner, created, expires
 ```
 
