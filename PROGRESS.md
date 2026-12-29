@@ -15,7 +15,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **8. AI**: 12 topics, each with an offline example that runs without any paid model
 - [x] **9. API-Testing**: 7 topics, with a small shop API and a pytest suite that really runs
 - [x] **10. CI-CD-Cloud**: 7 topics. Docker, Kubernetes, Terraform and Jenkins examples were read and their YAML parsed, but not run
-- [ ] **11. Python-Coding, C++-Coding, C-Coding**
+- [x] **11. Python-Coding, C++-Coding, C-Coding**
 - [ ] **12. Python-Language**
 - [ ] **13. Selenium**
 - [ ] **14. Playwright**
@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**117 of 241 topics finished, 793 questions answered** (coding questions counted once).
+**123 of 241 topics finished, 807 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -48,9 +48,9 @@ pass the checker, so it cannot say something is done when it is not.
 |   | Playwright | 0 of 7 | 0 |
 | x | CI-CD-Cloud | 7 of 7 | 98 |
 |   | SQL-Databases | 0 of 6 | 0 |
-|   | Python-Coding | 21 of 23 | 121 |
-|   | C++-Coding | 21 of 23 | 121 |
-|   | C-Coding | 21 of 23 | 121 |
+| x | Python-Coding | 23 of 23 | 135 |
+| x | C++-Coding | 23 of 23 | 135 |
+| x | C-Coding | 23 of 23 | 135 |
 |   | Python-Language | 0 of 9 | 0 |
 |   | C++-Language | 0 of 10 | 0 |
 |   | C-Language | 0 of 9 | 0 |
@@ -71,3 +71,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: PDF code blocks still merged `<=` into one symbol, and long code left pages half empty. Both fixed, with a test that reads the printed PDF.
 - **29 Dec 2026**: AI finished. MCP facts were read from the 2026-07-28 specification, security lists from the OWASP 2026 LLM list and the agentic list.
 - **29 Dec 2026**: API-Testing and CI-CD-Cloud finished. This computer has no Docker, Kubernetes or Terraform, so those examples are not run. The Python examples are.
+- **29 Dec 2026**: The 23 coding techniques are finished in Python, C++ and C. Every solution has a small test and runs here and on GitHub. Python versions are also compared with slow, simple versions on random input.

@@ -108,8 +108,8 @@ A token is pasted once per device. New notes show at once, before the site rebui
 GitHub's own editor.
 *Check:* create, read back, edit, name clashes and odd characters are tested.
 
-**Step 5. draw.io pictures.** Write `tools/diagrams.py`: describe a diagram in a few lines, get an editable `.drawio`
-file and its picture. Include blank templates to practise on.
+**Step 5. draw.io pictures.** Write `tools/new_diagram.py` (describe a diagram in a few lines, get an editable `.drawio`
+file) and `tools/export_diagrams.py` (make its picture). Include blank templates to practise on.
 *Check:* every file opens in draw.io and exports.
 
 ### Part B: the notes, most-wanted first
