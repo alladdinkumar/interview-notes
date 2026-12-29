@@ -1,0 +1,372 @@
+{
+ "roles": 91,
+ "fullDescriptions": 80,
+ "topics": [
+  {
+   "topic": "Python",
+   "section": "Python-Language",
+   "roles": 85,
+   "percent": 93
+  },
+  {
+   "topic": "CI/CD",
+   "section": "CI-CD-Cloud",
+   "roles": 76,
+   "percent": 84
+  },
+  {
+   "topic": "Defect management / RCA",
+   "section": "QA-Lead",
+   "roles": 76,
+   "percent": 84
+  },
+  {
+   "topic": "API testing (REST)",
+   "section": "API-Testing",
+   "roles": 69,
+   "percent": 76
+  },
+  {
+   "topic": "Test case design",
+   "section": "QA-Lead",
+   "roles": 66,
+   "percent": 73
+  },
+  {
+   "topic": "Leadership / mentoring",
+   "section": "QA-Lead",
+   "roles": 66,
+   "percent": 73
+  },
+  {
+   "topic": "Automation framework design",
+   "section": "QA-Lead",
+   "roles": 64,
+   "percent": 70
+  },
+  {
+   "topic": "Test strategy / planning",
+   "section": "QA-Lead",
+   "roles": 58,
+   "percent": 64
+  },
+  {
+   "topic": "Performance / load testing",
+   "section": "Perf-Testing",
+   "roles": 54,
+   "percent": 59
+  },
+  {
+   "topic": "Data structures and algorithms",
+   "section": "Python-Coding",
+   "roles": 45,
+   "percent": 49
+  },
+  {
+   "topic": "Git",
+   "section": "CI-CD-Cloud",
+   "roles": 45,
+   "percent": 49
+  },
+  {
+   "topic": "AI coding assistants",
+   "section": "AI",
+   "roles": 44,
+   "percent": 48
+  },
+  {
+   "topic": "Agile / Scrum",
+   "section": "QA-Lead",
+   "roles": 43,
+   "percent": 47
+  },
+  {
+   "topic": "Selenium",
+   "section": "Selenium",
+   "roles": 40,
+   "percent": 44
+  },
+  {
+   "topic": "Java",
+   "section": "Selenium",
+   "roles": 38,
+   "percent": 42
+  },
+  {
+   "topic": "Playwright",
+   "section": "Playwright",
+   "roles": 34,
+   "percent": 37
+  },
+  {
+   "topic": "Docker / containers",
+   "section": "CI-CD-Cloud",
+   "roles": 34,
+   "percent": 37
+  },
+  {
+   "topic": "AWS",
+   "section": "CI-CD-Cloud",
+   "roles": 34,
+   "percent": 37
+  },
+  {
+   "topic": "Kubernetes",
+   "section": "CI-CD-Cloud",
+   "roles": 33,
+   "percent": 36
+  },
+  {
+   "topic": "Security testing",
+   "section": "QA-Lead",
+   "roles": 33,
+   "percent": 36
+  },
+  {
+   "topic": "JavaScript / TypeScript",
+   "section": "Playwright",
+   "roles": 32,
+   "percent": 35
+  },
+  {
+   "topic": "SQL / databases",
+   "section": "SQL-Databases",
+   "roles": 31,
+   "percent": 34
+  },
+  {
+   "topic": "Networking / TCP-IP",
+   "section": "Networking",
+   "roles": 31,
+   "percent": 34
+  },
+  {
+   "topic": "Quality metrics / release gates",
+   "section": "QA-Lead",
+   "roles": 31,
+   "percent": 34
+  },
+  {
+   "topic": "Microservices / distributed systems",
+   "section": "HLD",
+   "roles": 29,
+   "percent": 32
+  },
+  {
+   "topic": "Linux / Unix",
+   "section": "Linux-Commands",
+   "roles": 29,
+   "percent": 32
+  },
+  {
+   "topic": "GenAI / LLM",
+   "section": "AI",
+   "roles": 27,
+   "percent": 30
+  },
+  {
+   "topic": "pytest",
+   "section": "Python-Language",
+   "roles": 26,
+   "percent": 29
+  },
+  {
+   "topic": "Monitoring / observability",
+   "section": "Perf-Testing",
+   "roles": 26,
+   "percent": 29
+  },
+  {
+   "topic": "Agentic AI / agents",
+   "section": "AI",
+   "roles": 23,
+   "percent": 25
+  },
+  {
+   "topic": "JMeter",
+   "section": "Perf-Testing",
+   "roles": 22,
+   "percent": 24
+  },
+  {
+   "topic": "Chaos / resilience testing",
+   "section": "Perf-Testing",
+   "roles": 21,
+   "percent": 23
+  },
+  {
+   "topic": "Computer architecture / hardware",
+   "section": "Computer-Architecture",
+   "roles": 20,
+   "percent": 22
+  },
+  {
+   "topic": "Test data management",
+   "section": "QA-Lead",
+   "roles": 20,
+   "percent": 22
+  },
+  {
+   "topic": "Azure / GCP",
+   "section": "CI-CD-Cloud",
+   "roles": 19,
+   "percent": 21
+  },
+  {
+   "topic": "Prompt / context engineering",
+   "section": "AI",
+   "roles": 19,
+   "percent": 21
+  },
+  {
+   "topic": "k6 / Locust / Gatling",
+   "section": "Perf-Testing",
+   "roles": 17,
+   "percent": 19
+  },
+  {
+   "topic": "ETL / data pipelines",
+   "section": "SQL-Databases",
+   "roles": 17,
+   "percent": 19
+  },
+  {
+   "topic": "Kafka / messaging",
+   "section": "HLD",
+   "roles": 16,
+   "percent": 18
+  },
+  {
+   "topic": "Benchmarking and profiling",
+   "section": "Benchmarking",
+   "roles": 16,
+   "percent": 18
+  },
+  {
+   "topic": "OOP and design patterns",
+   "section": "LLD-C++",
+   "roles": 15,
+   "percent": 16
+  },
+  {
+   "topic": "OS / kernel internals",
+   "section": "OS",
+   "roles": 15,
+   "percent": 16
+  },
+  {
+   "topic": "Classic ML basics",
+   "section": "AI",
+   "roles": 15,
+   "percent": 16
+  },
+  {
+   "topic": "Bash / shell scripting",
+   "section": "Linux-Commands",
+   "roles": 14,
+   "percent": 15
+  },
+  {
+   "topic": "LLM evaluation / testing AI",
+   "section": "AI",
+   "roles": 14,
+   "percent": 15
+  },
+  {
+   "topic": "Cypress",
+   "section": "Playwright",
+   "roles": 13,
+   "percent": 14
+  },
+  {
+   "topic": "MCP / tool calling",
+   "section": "AI",
+   "roles": 13,
+   "percent": 14
+  },
+  {
+   "topic": "Go",
+   "section": "QA-Lead",
+   "roles": 12,
+   "percent": 13
+  },
+  {
+   "topic": "C / C++",
+   "section": "C++-Language",
+   "roles": 11,
+   "percent": 12
+  },
+  {
+   "topic": "Appium / mobile",
+   "section": "Selenium",
+   "roles": 11,
+   "percent": 12
+  },
+  {
+   "topic": "Robot Framework",
+   "section": "QA-Lead",
+   "roles": 11,
+   "percent": 12
+  },
+  {
+   "topic": "BDD / Cucumber",
+   "section": "QA-Lead",
+   "roles": 11,
+   "percent": 12
+  },
+  {
+   "topic": "Flaky tests / reliability of suites",
+   "section": "QA-Lead",
+   "roles": 10,
+   "percent": 11
+  },
+  {
+   "topic": "TestNG / JUnit",
+   "section": "Selenium",
+   "roles": 9,
+   "percent": 10
+  },
+  {
+   "topic": "Shift-left / shift-right",
+   "section": "QA-Lead",
+   "roles": 9,
+   "percent": 10
+  },
+  {
+   "topic": "RAG / vector databases",
+   "section": "AI",
+   "roles": 9,
+   "percent": 10
+  },
+  {
+   "topic": "Responsible AI / AI security",
+   "section": "AI",
+   "roles": 9,
+   "percent": 10
+  },
+  {
+   "topic": "GraphQL / gRPC",
+   "section": "API-Testing",
+   "roles": 7,
+   "percent": 8
+  },
+  {
+   "topic": "Accessibility",
+   "section": "QA-Lead",
+   "roles": 6,
+   "percent": 7
+  },
+  {
+   "topic": "Terraform / Ansible (IaC)",
+   "section": "CI-CD-Cloud",
+   "roles": 4,
+   "percent": 4
+  },
+  {
+   "topic": "Contract testing",
+   "section": "API-Testing",
+   "roles": 3,
+   "percent": 3
+  }
+ ]
+}

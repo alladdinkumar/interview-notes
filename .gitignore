@@ -1,0 +1,18 @@
+# Machine-local
+.remember/
+.tools/
+.venv/
+.claude/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build output (the website and PDFs are built from the notes)
+site/
+build/
+*.exe
+*.o
+
+# Private material never goes in a public repository
+Data/
+*.local.md

@@ -1,0 +1,67 @@
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python tools/check_code.py
+        env:
+          CXX: g++-13
+          CC: gcc-13
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: pip install -q -r requirements.txt
+      - run: python -m pytest -q tests
+      - run: node --test tests/*.mjs
+      # A note edited on a phone may be unfinished. Say so, but still publish it.
+      - run: python tools/lint.py
+        continue-on-error: true
+      - run: python tools/build.py --lenient
+      - name: Save PDFs made here (after an edit from a phone)
+        run: |
+          git add -A '*.pdf' _data/pdf-manifest.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Update PDFs from the notes'
+            git pull --rebase -q && git push -q || echo 'Newer notes were pushed. The next build saves the PDFs.'
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: [code, build]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,23 @@
+[
+ {"folder": "QA-Lead", "title": "QA Lead", "group": "Lead and performance", "blurb": "Strategy, frameworks, metrics, people and the scenario questions that decide lead roles.", "planned": 15},
+ {"folder": "Perf-Testing", "title": "Performance Testing", "group": "Lead and performance", "blurb": "Workload models, percentiles, tools, bottlenecks, SLOs and capacity.", "planned": 13},
+ {"folder": "Benchmarking", "title": "Benchmarking", "group": "Lead and performance", "blurb": "Measuring honestly: method, statistics, profilers, disk and network.", "planned": 6},
+ {"folder": "AI", "title": "AI, LLM, RAG and Agents", "group": "AI", "blurb": "How LLM systems work, how to test them, and how to use them in QA.", "planned": 12},
+ {"folder": "API-Testing", "title": "API Testing", "group": "Automation", "blurb": "HTTP, authentication, contracts, mocking and a pytest framework.", "planned": 7},
+ {"folder": "Selenium", "title": "Selenium", "group": "Automation", "blurb": "WebDriver, waits, page objects, Grid, plus Java and mobile.", "planned": 9},
+ {"folder": "Playwright", "title": "Playwright", "group": "Automation", "blurb": "Locators, fixtures, network control, tracing and TypeScript.", "planned": 7},
+ {"folder": "CI-CD-Cloud", "title": "CI/CD, Containers and Cloud", "group": "Automation", "blurb": "Git, pipelines, Docker, Kubernetes, AWS and infrastructure as code.", "planned": 7},
+ {"folder": "SQL-Databases", "title": "SQL and Databases", "group": "Automation", "blurb": "Joins, windows, indexes, transactions, NoSQL and data pipeline testing.", "planned": 6},
+ {"folder": "Python-Coding", "title": "Python Coding", "group": "Coding by technique", "kind": "coding", "language": "Python", "blurb": "Every coding technique with solved problems in Python.", "planned": 23},
+ {"folder": "C++-Coding", "title": "C++ Coding", "group": "Coding by technique", "kind": "coding", "language": "C++", "blurb": "The same techniques and problems in C++.", "planned": 23},
+ {"folder": "C-Coding", "title": "C Coding", "group": "Coding by technique", "kind": "coding", "language": "C", "blurb": "The same techniques in C, with hand-written containers.", "planned": 23},
+ {"folder": "Python-Language", "title": "Python Language", "group": "Languages", "blurb": "How Python really works, and pytest.", "planned": 9},
+ {"folder": "C++-Language", "title": "C++ Language", "group": "Languages", "blurb": "RAII, smart pointers, moves, virtual calls, templates and concurrency.", "planned": 10},
+ {"folder": "C-Language", "title": "C Language", "group": "Languages", "blurb": "Pointers, memory, strings, layout and the build.", "planned": 9},
+ {"folder": "HLD", "title": "High-Level Design", "group": "Design", "blurb": "System design with draw.io diagrams and what to say while drawing.", "planned": 15},
+ {"folder": "LLD-C++", "title": "Low-Level Design in C++", "group": "Design", "blurb": "Class design, patterns and working C++.", "planned": 13},
+ {"folder": "Linux-Commands", "title": "Linux Commands", "group": "Core computer science", "blurb": "The commands, and how to triage a slow box with them.", "planned": 7},
+ {"folder": "OS", "title": "Operating Systems", "group": "Core computer science", "blurb": "Processes, scheduling, locks, memory and I/O.", "planned": 9},
+ {"folder": "Networking", "title": "Networking", "group": "Core computer science", "blurb": "TCP to TLS, DNS, load balancers and packet captures.", "planned": 10},
+ {"folder": "Computer-Architecture", "title": "Computer Architecture", "group": "Core computer science", "blurb": "Caches, pipelines, memory ordering and counters.", "planned": 8}
+]

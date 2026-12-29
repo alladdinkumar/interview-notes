@@ -1,0 +1,201 @@
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import build  # noqa: E402
+import lint  # noqa: E402
+
+GOOD = """---
+title: Waits
+priority: 1
+---
+## Keywords to say
+implicit wait · explicit wait
+
+## 30-second answer
+Wait for a condition, never for a time.
+
+## Learn
+Text.
+
+## Interview questions
+### Why not sleep?
+It is slow and still flaky.
+
+## Traps
+- Mixing both.
+
+## Lead angle
+Ban it in review.
+"""
+
+
+def make(root, files):
+    for name, text in files.items():
+        p = root / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    data = root / "_data"
+    data.mkdir(exist_ok=True)
+    if not (data / "sections.json").exists():
+        (data / "sections.json").write_text(json.dumps(
+            [{"folder": "Selenium", "title": "Selenium", "group": "A", "blurb": "b"},
+             {"folder": "C++-Coding", "title": "C++ Coding", "group": "A", "blurb": "b", "kind": "coding", "language": "C++"}]),
+            encoding="utf-8")
+    if not (data / "jd-priority.json").exists():
+        (data / "jd-priority.json").write_text('{"roles": 2, "topics": []}', encoding="utf-8")
+    return root
+
+
+def page(root, rel):
+    return (root / "site" / rel).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("name,slug", [
+    ("C++-Coding", "cpp-coding"), ("LLD-C++", "lld-cpp"), ("C#", "csharp"),
+    ("My notes & ideas", "my-notes-ideas"), ("नोट", "नोट"), ("???", "note"),
+])
+def test_folder_names_become_safe_addresses(name, slug):
+    assert build.slugify(name) == slug
+
+
+def test_topic_page_has_title_keywords_and_hidden_answers(tmp_path):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD})
+    build.build_site(tmp_path)
+    html = page(tmp_path, "selenium/01-waits/index.html")
+    assert "<h1>Waits</h1>" in html
+    assert '<li>implicit wait</li>' in html
+    assert "<details class=\"qa\"" in html and "Why not sleep?" in html
+
+
+def test_print_version_shows_every_answer(tmp_path):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD})
+    docs = build.build_site(tmp_path)
+    doc = next(d for d in docs if d.pdf == "pdf/selenium/01-waits.pdf")
+    assert "<details" not in doc.html
+    assert "It is slow and still flaky." in doc.html
+
+
+def test_a_folder_added_by_hand_is_published_without_any_setup(tmp_path):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD,
+                    "Selenium/01-waits/my mistakes.md": "I forgot **expected conditions**.",
+                    "Brand New/deep/idea.md": "# My idea\ntext"})
+    build.build_site(tmp_path)
+    assert "expected conditions" in page(tmp_path, "selenium/01-waits/my-mistakes/index.html")
+    assert "<h1>My idea</h1>" in page(tmp_path, "brand-new/deep/idea/index.html")
+    assert "Brand New" in page(tmp_path, "index.html")
+
+
+def test_html_and_script_in_a_note_is_shown_as_text(tmp_path):
+    make(tmp_path, {"Selenium/x.md": "hi <script>alert(1)</script> <img src=x onerror=alert(1)>\n\n<div onclick=a()>z</div>\n\n[go](javascript:alert(1))"})
+    build.build_site(tmp_path)
+    html = page(tmp_path, "selenium/x/index.html")
+    body = html.split("<article", 1)[1].split("</article>", 1)[0]
+    assert "<script" not in body and "<img" not in body and "<div onclick" not in body
+    assert "javascript:" not in body
+    assert "&lt;script&gt;" in body
+
+
+def test_code_is_pulled_from_the_real_file(tmp_path):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD.replace("Text.", "{{code: a.py#one}}"),
+                    "Selenium/01-waits/a.py": "import os\n# @@ one\ndef one():\n    return 1\n# @@ two\ndef two(): pass\n"})
+    build.build_site(tmp_path)
+    html = page(tmp_path, "selenium/01-waits/index.html")
+    assert "one" in html and "import os" not in html and "two" not in html
+
+
+def test_missing_code_region_stops_the_build(tmp_path):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD.replace("Text.", "{{code: a.py#nope}}"),
+                    "Selenium/01-waits/a.py": "x = 1\n"})
+    with pytest.raises(build.NoteError, match="nope"):
+        build.build_site(tmp_path)
+
+
+def test_directives_inside_a_code_fence_are_left_alone(tmp_path):
+    make(tmp_path, {"Selenium/x.md": "```yaml\nrun: {{code: a.py}}\n```"})
+    build.build_site(tmp_path)
+    assert "a.py" in page(tmp_path, "selenium/x/index.html")
+
+
+def test_coding_folder_joins_technique_language_notes_and_solutions(tmp_path):
+    shared = GOOD.replace("title: Waits", "title: Stack").replace(
+        "Text.", "Idea.\n\n{{language-notes}}\n\n### Valid parentheses (LC 20)\nPush, then match.\n\n{{solution: valid-parentheses}}\n\n### Other\n{{solution: missing-one}}")
+    make(tmp_path, {"_techniques/stack.md": shared,
+                    "C++-Coding/05-stack/notes.md": "### In C++\nUse `std::stack`.",
+                    "C++-Coding/05-stack/solutions.cpp": "// @@ valid-parentheses\nbool ok(){return true;}\n// @@ end\nint main(){}\n"})
+    build.build_site(tmp_path)
+    html = page(tmp_path, "cpp-coding/05-stack/index.html")
+    assert "std::stack" in html and "Push, then match." in html and "ok" in html
+    assert "main" not in html.split("<article", 1)[1].split("</article>", 1)[0]
+    assert "Not solved in C++" in html
+
+
+def test_same_address_from_two_names_does_not_overwrite(tmp_path):
+    make(tmp_path, {"Selenium/a b.md": "first", "Selenium/a-b.md": "second"})
+    build.build_site(tmp_path)
+    pages = [p.read_text(encoding="utf-8") for p in (tmp_path / "site/selenium").glob("a-b*/index.html")]
+    assert len(pages) == 2
+
+
+def test_tilde_and_private_folders_are_not_published(tmp_path):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD, "Data/secret.md": "secret", "docs/x.md": "x",
+                    ".hidden/y.md": "y", "PLAN.md": "plan"})
+    build.build_site(tmp_path)
+    assert not list((tmp_path / "site").rglob("*secret*"))
+    assert "secret" not in page(tmp_path, "search-index.js")
+
+
+def test_lint_accepts_a_complete_topic(tmp_path):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD})
+    assert lint.check(tmp_path) == []
+
+
+@pytest.mark.parametrize("old,new,expect", [
+    ("## Traps\n- Mixing both.\n", "", "Traps"),
+    ("It is slow and still flaky.\n", "", "no answer"),
+    ("Text.", "[x](../99-none/notes.md)", "99-none"),
+    ("priority: 1", "priority: 9", "priority"),
+    ("Text.", "TODO write this", "TODO"),
+])
+def test_lint_reports_incomplete_topics(tmp_path, old, new, expect):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD.replace(old, new)})
+    assert any(expect in p for p in lint.check(tmp_path))
+
+
+def test_lint_ignores_notes_the_reader_adds(tmp_path):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD, "Selenium/01-waits/mine.md": "short", "Mine/notes.md": "hello"})
+    assert lint.check(tmp_path) == []
+
+
+def test_a_mistake_in_a_note_added_by_hand_never_stops_the_site(tmp_path):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD, "Mine/a.md": "{{code: gone.py}}\n\n{{diagram: gone}}\n\nstill here [x](nowhere.md)"})
+    build.build_site(tmp_path)
+    html = page(tmp_path, "mine/a/index.html")
+    assert "still here" in html and "no source file gone.py" in html
+    assert lint.check(tmp_path) == []
+
+
+def test_lenient_build_shows_the_mistake_on_the_page(tmp_path):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD.replace("Text.", "{{code: gone.py}}")})
+    build.build_site(tmp_path, strict=False)
+    assert "no source file gone.py" in page(tmp_path, "selenium/01-waits/index.html")
+
+
+def test_fingerprint_does_not_depend_on_where_the_folder_is(tmp_path):
+    marks = []
+    for name in ("one", "two"):
+        root = make(tmp_path / name, {"Selenium/01-waits/notes.md": GOOD.replace("Text.", "{{diagram: d}}"),
+                                      "Selenium/01-waits/d.svg": "<svg xmlns='http://www.w3.org/2000/svg'/>"})
+        marks.append([build.fingerprint(root, d) for d in build.build_site(root)])
+    assert marks[0] == marks[1]
+
+
+def test_fingerprint_changes_with_the_picture(tmp_path):
+    files = {"Selenium/01-waits/notes.md": GOOD.replace("Text.", "{{diagram: d}}"), "Selenium/01-waits/d.svg": "<svg>1</svg>"}
+    make(tmp_path, files)
+    before = build.fingerprint(tmp_path, build.build_site(tmp_path)[0])
+    (tmp_path / "Selenium/01-waits/d.svg").write_text("<svg>2</svg>", encoding="utf-8")
+    assert build.fingerprint(tmp_path, build.build_site(tmp_path)[0]) != before

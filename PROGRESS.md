@@ -1,0 +1,68 @@
+# Progress
+
+What is finished in [PLAN.md](PLAN.md). The topic table is filled in by `tools/progress.py` from the notes that exist and
+pass the checker, so it cannot say something is done when it is not.
+
+## Steps
+
+- [x] **1. Foundation**: repository, private files ignored, 91 job descriptions counted, plan written
+- [x] **2. Pages and PDFs**: Markdown to web pages and PDFs, checker, tests, proved on a coding topic in three languages
+- [ ] **3. Publish**: public repository, GitHub Pages, automatic build
+- [ ] **4. Add notes from anywhere**: note page written and tested against a stand-in for GitHub, live test pending
+- [ ] **5. draw.io pictures**
+- [ ] **6. QA-Lead**
+- [ ] **7. Perf-Testing**
+- [ ] **8. AI**
+- [ ] **9. API-Testing**
+- [ ] **10. CI-CD-Cloud**
+- [ ] **11. Python-Coding, C++-Coding, C-Coding**
+- [ ] **12. Python-Language**
+- [ ] **13. Selenium**
+- [ ] **14. Playwright**
+- [ ] **15. SQL-Databases**
+- [ ] **16. Benchmarking**
+- [ ] **17. Linux-Commands**
+- [ ] **18. Networking**
+- [ ] **19. OS**
+- [ ] **20. Computer-Architecture**
+- [ ] **21. HLD**
+- [ ] **22. LLD-C++**
+- [ ] **23. C++-Language**
+- [ ] **24. C-Language**
+- [ ] **25. Priority board**
+- [ ] **26. Final check**
+
+## Topics
+
+<!-- topics:start -->
+**3 of 241 topics finished, 5 questions answered** (coding questions counted once).
+
+| Done | Folder | Topics | Questions |
+|:-:|---|---|---|
+|   | QA-Lead | 0 of 15 | 0 |
+|   | Perf-Testing | 0 of 13 | 0 |
+|   | Benchmarking | 0 of 6 | 0 |
+|   | AI | 0 of 12 | 0 |
+|   | API-Testing | 0 of 7 | 0 |
+|   | Selenium | 0 of 9 | 0 |
+|   | Playwright | 0 of 7 | 0 |
+|   | CI-CD-Cloud | 0 of 7 | 0 |
+|   | SQL-Databases | 0 of 6 | 0 |
+|   | Python-Coding | 1 of 23 | 5 |
+|   | C++-Coding | 1 of 23 | 5 |
+|   | C-Coding | 1 of 23 | 5 |
+|   | Python-Language | 0 of 9 | 0 |
+|   | C++-Language | 0 of 10 | 0 |
+|   | C-Language | 0 of 9 | 0 |
+|   | HLD | 0 of 15 | 0 |
+|   | LLD-C++ | 0 of 13 | 0 |
+|   | Linux-Commands | 0 of 7 | 0 |
+|   | OS | 0 of 9 | 0 |
+|   | Networking | 0 of 10 | 0 |
+|   | Computer-Architecture | 0 of 8 | 0 |
+<!-- topics:end -->
+
+## Log
+
+- **29 Dec 2026**: Counted the job descriptions. API testing (76%), CI/CD (84%), SQL (34%) and AI had no folder, so they were added.
+- **29 Dec 2026**: Builder, checker, note page and PDFs working. Code font no longer merges `!=` and `<=` into one symbol.
