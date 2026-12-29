@@ -14,7 +14,7 @@
  {"folder": "Python-Language", "title": "Python Language", "group": "Languages", "blurb": "How Python really works, and pytest.", "planned": 9},
  {"folder": "C++-Language", "title": "C++ Language", "group": "Languages", "blurb": "RAII, smart pointers, moves, virtual calls, templates and concurrency.", "planned": 10},
  {"folder": "C-Language", "title": "C Language", "group": "Languages", "blurb": "Pointers, memory, strings, layout and the build.", "planned": 9},
- {"folder": "HLD", "title": "High-Level Design", "group": "Design", "blurb": "System design with draw.io diagrams and what to say while drawing.", "planned": 15},
+ {"folder": "HLD", "title": "High-Level Design", "group": "Design", "blurb": "System design with draw.io diagrams and what to say while drawing.", "planned": 16},
  {"folder": "LLD-C++", "title": "Low-Level Design in C++", "group": "Design", "blurb": "Class design, patterns and working C++.", "planned": 13},
  {"folder": "Linux-Commands", "title": "Linux Commands", "group": "Core computer science", "blurb": "The commands, and how to triage a slow box with them.", "planned": 7},
  {"folder": "OS", "title": "Operating Systems", "group": "Core computer science", "blurb": "Processes, scheduling, locks, memory and I/O.", "planned": 9},

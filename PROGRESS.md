@@ -25,7 +25,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **18. Networking**: 10 topics, protocols shown with small programs that run
 - [x] **19. OS**: 9 topics, including Windows kernel terms; two C examples run on Linux only
 - [x] **20. Computer-Architecture**: 8 topics with small simulations of a pipeline, a cache, MESI and branch prediction
-- [ ] **21. HLD**
+- [x] **21. HLD**: 16 topics, each design with a draw.io file, the order of drawing with what to say, and code for its core
 - [ ] **22. LLD-C++**
 - [ ] **23. C++-Language**
 - [ ] **24. C-Language**
@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**196 of 243 topics finished, 1578 questions answered** (coding questions counted once).
+**212 of 244 topics finished, 1736 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -54,7 +54,7 @@ pass the checker, so it cannot say something is done when it is not.
 | x | Python-Language | 9 of 9 | 107 |
 |   | C++-Language | 0 of 10 | 0 |
 |   | C-Language | 0 of 9 | 0 |
-|   | HLD | 0 of 15 | 0 |
+| x | HLD | 16 of 16 | 158 |
 |   | LLD-C++ | 0 of 13 | 0 |
 | x | Linux-Commands | 7 of 7 | 78 |
 | x | OS | 9 of 9 | 96 |
@@ -81,3 +81,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: Networking finished, with two new diagrams (life of a TCP connection, from the address bar to the page).
 - **29 Dec 2026**: OS finished. GitHub's Linux run found a timing error in one shell example (it looked at a process before it had started). Repaired.
 - **29 Dec 2026**: Computer-Architecture finished.
+- **29 Dec 2026**: HLD finished. One topic more than planned: shorter answers for ten further designs.

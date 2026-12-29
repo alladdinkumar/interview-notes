@@ -131,7 +131,7 @@ file) and `tools/export_diagrams.py` (make its picture). Include blank templates
 | 18 | Networking | layers, TCP, UDP and QUIC, DNS and DHCP, HTTP versions, TLS, routing and NAT, load balancers, Wireshark, scenarios |
 | 19 | OS | processes and threads, scheduling, synchronisation, deadlock, memory, virtual memory, file systems and I/O, system calls, scenarios |
 | 20 | Computer-Architecture | pipeline, caches, coherence, memory ordering, branch prediction, NUMA and I/O, x86 and ARM, counters |
-| 21 | HLD | how to run the round, building blocks, estimation, URL shortener, rate limiter, notifications, chat, news feed, key-value store, metrics monitoring, load-testing platform, test automation platform, job scheduler, payments, RAG assistant |
+| 21 | HLD | how to run the round, building blocks, estimation, URL shortener, rate limiter, notifications, chat, news feed, key-value store, metrics monitoring, load-testing platform, test automation platform, job scheduler, payments, RAG assistant, more designs in short |
 | 22 | LLD-C++ | how to run the round, SOLID, UML, patterns, LRU cache, parking lot, rate limiter, logger, thread pool, elevator, Splitwise, ticket booking, test framework |
 | 23 | C++-Language | basics, memory and RAII, smart pointers, move semantics, virtual functions, templates, STL, concurrency, modern features, undefined behaviour |
 | 24 | C-Language | pointers, memory, strings, structs and alignment, storage classes, bit tricks, preprocessor and build, function pointers, tricky output |
