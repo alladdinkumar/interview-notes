@@ -16,7 +16,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **9. API-Testing**: 7 topics, with a small shop API and a pytest suite that really runs
 - [x] **10. CI-CD-Cloud**: 7 topics. Docker, Kubernetes, Terraform and Jenkins examples were read and their YAML parsed, but not run
 - [x] **11. Python-Coding, C++-Coding, C-Coding**
-- [ ] **12. Python-Language**
+- [x] **12. Python-Language**: 9 topics, including a quiz whose outputs are checked by a script
 - [ ] **13. Selenium**
 - [ ] **14. Playwright**
 - [ ] **15. SQL-Databases**
@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**123 of 241 topics finished, 807 questions answered** (coding questions counted once).
+**132 of 241 topics finished, 914 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -51,7 +51,7 @@ pass the checker, so it cannot say something is done when it is not.
 | x | Python-Coding | 23 of 23 | 135 |
 | x | C++-Coding | 23 of 23 | 135 |
 | x | C-Coding | 23 of 23 | 135 |
-|   | Python-Language | 0 of 9 | 0 |
+| x | Python-Language | 9 of 9 | 107 |
 |   | C++-Language | 0 of 10 | 0 |
 |   | C-Language | 0 of 9 | 0 |
 |   | HLD | 0 of 15 | 0 |
@@ -72,3 +72,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: AI finished. MCP facts were read from the 2026-07-28 specification, security lists from the OWASP 2026 LLM list and the agentic list.
 - **29 Dec 2026**: API-Testing and CI-CD-Cloud finished. This computer has no Docker, Kubernetes or Terraform, so those examples are not run. The Python examples are.
 - **29 Dec 2026**: The 23 coding techniques are finished in Python, C++ and C. Every solution has a small test and runs here and on GitHub. Python versions are also compared with slow, simple versions on random input.
+- **29 Dec 2026**: Python-Language finished. Version facts were read from python.org, including that the new garbage collector of 3.14 was taken back.
