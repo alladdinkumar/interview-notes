@@ -19,7 +19,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **12. Python-Language**: 9 topics, including a quiz whose outputs are checked by a script
 - [x] **13. Selenium**: 10 topics (core Java was added) with a practice shop. Python and Java examples run in Chrome, the suite also through a real Grid. The Docker file and the Appium example were not run
 - [x] **14. Playwright**: 8 topics (core JavaScript was added), all examples run in Python and TypeScript
-- [ ] **15. SQL-Databases**
+- [x] **15. SQL and databases**: 6 topics, every query result in the notes is checked in SQLite
 - [ ] **16. Benchmarking**
 - [ ] **17. Linux-Commands**
 - [ ] **18. Networking**
@@ -35,19 +35,19 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**150 of 243 topics finished, 1093 questions answered** (coding questions counted once).
+**162 of 243 topics finished, 1215 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
 | x | QA-Lead | 15 of 15 | 170 |
 | x | Perf-Testing | 13 of 13 | 157 |
-|   | Benchmarking | 0 of 6 | 0 |
+| x | Benchmarking | 6 of 6 | 58 |
 | x | AI | 12 of 12 | 153 |
 | x | API-Testing | 7 of 7 | 94 |
 | x | Selenium | 10 of 10 | 104 |
 | x | Playwright | 8 of 8 | 75 |
 | x | CI-CD-Cloud | 7 of 7 | 98 |
-|   | SQL-Databases | 0 of 6 | 0 |
+| x | SQL-Databases | 6 of 6 | 64 |
 | x | Python-Coding | 23 of 23 | 135 |
 | x | C++-Coding | 23 of 23 | 135 |
 | x | C-Coding | 23 of 23 | 135 |
@@ -75,3 +75,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: Python-Language finished. Version facts were read from python.org, including that the new garbage collector of 3.14 was taken back.
 - **29 Dec 2026**: Selenium finished. Two real problems turned up while testing the examples and are now in the notes: Chrome's leaked-password warning swallows a click, and a BiDi session closes dialogs by itself.
 - **29 Dec 2026**: Playwright finished. Release facts up to version 1.66 were read from playwright.dev. TypeScript files are now really checked, and those marked for Node.js are run.
+- **29 Dec 2026**: SQL-Databases finished. `run_sql.py` compares each query with the result written below it.
