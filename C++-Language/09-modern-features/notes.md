@@ -19,16 +19,8 @@ C++11: `auto`, lambda, move, smart pointers, threads · 14: `make_unique` · 17:
 ### Small things for every day
 {{code: modern.cpp#small}}
 
-### `expected` (C++23, not run here)
-```cpp
-std::expected<int, std::string> parse(std::string_view s) {
-    int value{};
-    auto [end, error] = std::from_chars(s.data(), s.data() + s.size(), value);
-    if (error != std::errc{}) return std::unexpected("not a number");
-    return value;
-}
-auto port = parse(text).transform([](int p) { return p + 1; }).value_or(8080);
-```
+### `expected` (C++23): a value or an error, without an exception
+{{code: expected.cpp#expected}}
 
 ## Interview questions
 ### Which features of C++11 matter most?

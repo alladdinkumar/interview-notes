@@ -151,6 +151,8 @@ def code_block(source, filename, status):
         lexer = get_lexer_for_filename(filename, stripnl=False)
     except Exception:
         lexer = TextLexer()
+    if filename.endswith(".go"):                            # Go uses tabs, a browser shows them eight wide
+        source = source.expandtabs(4)
     body = highlight(source.rstrip() + "\n", lexer, HtmlFormatter(cssclass="code"))
     label = f'<figcaption><span>{H.escape(filename)}</span>{f"<em>{status}</em>" if status else ""}</figcaption>'
     return f'<figure class="source{" long" if body.count(chr(10)) > 38 else ""}">{label}{body}</figure>'
@@ -241,7 +243,8 @@ def fill(html, blocks):
 
 
 def chips(md_text):
-    words = [w.strip(" -*\n") for w in re.split(r"·|\n", md_text) if w.strip(" -*\n")]
+    words = [re.sub(r"^[-*]\s+", "", w.strip()) for w in re.split(r"·|\n", md_text) if w.strip(" -*")]
+    words = [re.sub(r"^\*\*([^*]+)\*\*$", r"\1", w) for w in words]     # all bold is the same as not bold
     return '<ul class="chips">' + "".join(f"<li>{re.sub(r'^<p>|</p>$', '', render(w)[0])}</li>" for w in words) + "</ul>"
 
 

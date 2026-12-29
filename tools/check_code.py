@@ -2,6 +2,7 @@
 
 A file says in its first lines when it is special:
     check: linux    run only on Linux (it uses Linux system calls)
+    check: c++23    compiled as C++23 instead of C++20
     check: syntax   needs a browser, server or package, so only its syntax is checked
     check: none     a fragment that is not a program
     check: bash     a .sh file that can be run by itself. Lines "# = text" are its expected output (* fits anything)
@@ -93,7 +94,7 @@ def run_shell(path):
 
 def check(path):
     head = "\n".join(path.read_text(encoding="utf-8").split("\n")[:12])
-    m = re.search(r"check:\s*(syntax|none|linux|node|bash)", head)
+    m = re.search(r"check:\s*(syntax|none|linux|node|bash|c\+\+23)", head)
     kind = m.group(1) if m else "run"
     if kind == "none":
         return "skipped", ""
@@ -134,7 +135,7 @@ def check(path):
     env = dict(os.environ, PATH=str(Path(cc).parent) + os.pathsep + os.environ["PATH"])
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "a.exe"
-        std = "-std=c++20" if cpp else ("-std=gnu11" if kind == "linux" else "-std=c11")
+        std = ("-std=c++23" if kind == "c++23" else "-std=c++20") if cpp else ("-std=gnu11" if kind == "linux" else "-std=c11")
         code, out = run([cc, std, *WARN, *(["-fsyntax-only"] if kind == "syntax" else ["-o", str(exe)]), str(path), *([] if cpp else ["-lm"])], timeout=120, env=env)
         if code or "warning:" in out:
             return "FAILED", out

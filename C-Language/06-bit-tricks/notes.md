@@ -46,7 +46,7 @@ With XOR. Then add: not used in practice, since it is not faster, and if both ar
 Implementation-defined, mostly the sign is filled in. `<<` with negative numbers is undefined.
 
 ### Why is `1 << 31` wrong?
-`1` is a signed `int`, and the result does not fit. `1u << 31`, for 64 bits `1ull << n`.
+`1` is a signed `int`, and the result does not fit, so in C it is undefined. Write `1u << 31`, for 64 bits `1ull << n`. (C++20 has defined it, C has not.)
 
 ### How do you reverse the bits of a number?
 Exchange halves: 16, 8, 4, 2, 1. Five steps in place of 32.

@@ -16,7 +16,8 @@ With **undefined behaviour** the standard says nothing about what happens: crash
 | `if (a + b < a)` for overflow | the compiler removes the check | compare **before** adding |
 | `v[v.size()]` | out of bounds | `v.at(i)`, or check |
 | `*(float*)&i` | strict aliasing | `std::bit_cast<float>(i)` |
-| `1 << 31`, `1 << 32` | beyond the type | `1u << 31`, check the width |
+| `1 << 32` for a 32-bit `int` | shifted by the full width or more | check the width, or `1ull << 32` |
+| `1 << 31` in C, and in C++ before 20 | does not fit into `int`. C++20 defines it as the smallest `int` | `1u << 31` works everywhere |
 | `i = i++ + 1` before C++17 | no order | two lines |
 | `return local_variable;` as a reference | dangling | return by value |
 | missing `return` in a function with a result | anything | `-Wreturn-type` as an error |

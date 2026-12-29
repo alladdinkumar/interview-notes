@@ -35,12 +35,12 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**248 of 248 topics finished, 2142 questions answered** (coding questions counted once).
+**248 of 248 topics finished, 2145 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
 | x | QA-Lead | 16 of 16 | 183 |
-| x | Perf-Testing | 13 of 13 | 157 |
+| x | Perf-Testing | 13 of 13 | 158 |
 | x | Benchmarking | 6 of 6 | 58 |
 | x | AI | 12 of 12 | 153 |
 | x | API-Testing | 8 of 8 | 110 |
@@ -53,7 +53,7 @@ pass the checker, so it cannot say something is done when it is not.
 | x | C-Coding | 23 of 23 | 135 |
 | x | Python-Language | 9 of 9 | 107 |
 | x | C++-Language | 10 of 10 | 122 |
-| x | C-Language | 9 of 9 | 102 |
+| x | C-Language | 9 of 9 | 104 |
 | x | HLD | 16 of 16 | 158 |
 | x | LLD-C++ | 14 of 14 | 133 |
 | x | Linux-Commands | 7 of 7 | 78 |
@@ -97,4 +97,5 @@ These need software that this computer does not have. Each note says so beside t
 - **29 Dec 2026**: C-Language finished: all planned topics are written. Compared OS, networking, architecture and C with common question lists from the web and added what was missing: segmentation, demand paging, banker's algorithm, convoy effect, TLB shootdown, rules of coherence.
 - **29 Dec 2026**: Priority board corrected: it often named side notes first, and a note showed the highest percentage of any of its tags. Now the main topic counts. The board also showed gaps, so Kafka, Go and accessibility were added.
 - **29 Dec 2026**: Final check so far: 268 pages fit a phone, no broken link among 14,683, a fresh copy builds the same site. Found and fixed: aligned table columns did not show on the web pages. The k6 stress profile was run and its result written into the note.
-- **29 Dec 2026**: Final check finished: 271 pages fit a phone, 14,888 internal links work, 245 PDFs with 887 pages have no cut or empty page. Adding a note was tested on the live site.
+- **29 Dec 2026**: Final check finished: 271 pages fit a phone, 14,888 internal links work, 248 topic PDFs with 905 pages have no cut or empty page. Adding a note was tested on the live site.
+- **29 Dec 2026**: A second reading found mistakes in the text that no build can see, now corrected: a crossed k6 threshold does not stop the run (measured), `1 << 31` is allowed since C++20, the vtable picture did not match its code. Two obvious C questions were added, and the C++23 example is now run.

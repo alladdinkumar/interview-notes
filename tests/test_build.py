@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -271,3 +272,15 @@ def test_a_note_cannot_show_files_from_other_folders(tmp_path):
     build.build_site(tmp_path)
     html = page(tmp_path, "mine/a/index.html")
     assert "no source file" in html and "roles" not in html.split("<article", 1)[1].split("</article>", 1)[0]
+
+
+def test_keywords_keep_bold_words_inside_them():
+    out = build.chips("order **per partition** · **table tests**, `t.Run`\n- **whole**\n* starred")
+    assert "**" not in out
+    assert "order <strong>per partition</strong></li>" in out and "<li><strong>table tests</strong>, " in out
+    assert "<li>whole</li>" in out and "<li>starred</li>" in out
+
+
+def test_go_code_is_indented_by_four_columns():
+    out = build.code_block("func f() {\n\treturn\n}\n", "x.go", "")
+    assert "\t" not in out and re.search(r"\n(<span[^>]*>)?    ", out)

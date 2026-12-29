@@ -33,6 +33,9 @@ The four steps, with one typical error each: header missing, wrong type, (assemb
 ### Macro or function?
 Macro: no types, no address, argument perhaps calculated several times, hard to debug. `static inline`: the same speed with checks.
 
+### `typedef` or `#define` for a type?
+`typedef`. The compiler knows it as a type, with scope and clear error messages, while `#define` only replaces text. The classic example: with `#define PTR int *`, the line `PTR a, b;` makes only `a` a pointer. With `typedef int *Ptr;`, `Ptr a, b;` makes two.
+
 ### Why `do { … } while (0)`?
 So that several statements act as **one**, also in `if (x) MACRO(); else …` without braces.
 

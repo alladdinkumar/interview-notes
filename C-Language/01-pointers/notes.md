@@ -33,6 +33,9 @@ Two typical uses: fill a pointer of the caller, and delete in a list without a s
 Start at the name, look right, then left.
 
 ## Interview questions
+### Call by value or call by reference: what does C have?
+Only call by value. Each argument is copied, a pointer too. To change a variable of the caller, I pass its **address**: the address is copied, but it leads to the original, see `swap` above. A struct is copied completely, an array arrives as the address of its first element. Real references (`int &x`) exist only in C++.
+
 ### What is the difference between an array and a pointer?
 Array: memory for the elements, cannot be assigned, `sizeof` is the total. Pointer: 8 bytes with an address, can point elsewhere. In most expressions the array becomes a pointer to its first element.
 

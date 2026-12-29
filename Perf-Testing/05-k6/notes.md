@@ -13,7 +13,7 @@ JavaScript scripts, Go engine · virtual user · scenario · executor · arrival
 ### A complete script
 {{code: shop.js}}
 
-Run against the practice server (in the JMeter topic's folder), the `load` profile gave: 1,001 journeys at 50.0 a second, 0% failed, order p95 22 ms, all thresholds passed. The `stress` profile climbs to 300 a second, past the server's limit of 200 orders a second. Result: 4,132 journeys, **0% failed**, but order p95 1.54 s and p99 1.74 s, so the thresholds stop the run with exit code 99, and k6 reports 242 journeys that it could not start in time.
+Run against the practice server (in the JMeter topic's folder), the `load` profile gave: 1,001 journeys at 50.0 a second, 0% failed, order p95 22 ms, all thresholds passed. The `stress` profile climbs to 300 a second, past the server's limit of 200 orders a second. Result: 4,132 journeys, **0% failed**, but order p95 1.54 s and p99 1.74 s, so thresholds are crossed: the run still goes to its end, and then k6 exits with code 99. It also reports 242 journeys that it could not start in time.
 
 The lesson for the interview: an overloaded server often does not return errors, it **queues**. Whoever only watches the error rate sees green.
 
@@ -44,6 +44,9 @@ Old command names went away (`k6 login`, `pause`, `resume`, `scale`, `status`), 
 ## Interview questions
 ### Why choose k6 over JMeter?
 Scripts are code, so they can be reviewed, reused and merged. It uses far less memory per user, and thresholds and exit codes fit CI. JMeter is better when I need many protocols (JDBC, JMS, FTP), a GUI for non-programmers, or an existing library of plans. I choose by team and protocol, not by fashion.
+
+### Does a crossed threshold stop the test?
+No. The run goes to its end, and only the exit code (99) says "failed". To stop early, set it for that threshold: `{ threshold: 'rate<0.01', abortOnFail: true, delayAbortEval: '10s' }`. Tried with an 8-second test against a dead address: without it 8 seconds, with it (and a delay of 1 second) 3 seconds, and both times exit code 99. Useful in stress tests, so that a system that is already down is not hit any longer. For a normal load test I let it finish, because I want the full data.
 
 ### Difference between a check and a threshold?
 A check is an assertion on one response, counted as a rate, and the test continues. A threshold is a rule on a metric for the whole run, and it decides pass or fail. To make failed checks fail the run, add a threshold on `checks`.
