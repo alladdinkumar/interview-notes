@@ -35,11 +35,11 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**3 of 241 topics finished, 5 questions answered** (coding questions counted once).
+**11 of 241 topics finished, 97 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
-|   | QA-Lead | 0 of 15 | 0 |
+|   | QA-Lead | 8 of 15 | 92 |
 |   | Perf-Testing | 0 of 13 | 0 |
 |   | Benchmarking | 0 of 6 | 0 |
 |   | AI | 0 of 12 | 0 |

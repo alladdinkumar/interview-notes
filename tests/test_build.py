@@ -202,7 +202,7 @@ def test_fingerprint_changes_with_the_picture(tmp_path):
 
 
 @pytest.mark.parametrize("link", ["javascript:alert(1)", "java&#10;script:alert(1)", "java&Tab;script:alert(1)", "JaVaScRiPt:alert(1)", "&#106;avascript:alert(1)",
-                                  "&amp;#106;avascript:alert(1)", "data:text/html,x", "vbscript:x", " javascript:alert(1)"])
+                                  "&amp;#106;avascript:alert(1)", "&amp;amp;#106;avascript:alert(1)", "&amp;amp;amp;amp;#106;avascript:alert(1)", "javascript&colon;alert(1)", "javascript&amp;amp;colon;alert(1)", "java&amp;#10;script:alert(1)", "data:text/html,x", "vbscript:x", " javascript:alert(1)"])
 def test_no_link_can_run_code(tmp_path, link):
     make(tmp_path, {"Selenium/x.md": f"[go]({link})\n\n[go2](<{link}>)\n\n[r]\n\n[r]: {link}"})
     build.build_site(tmp_path)
@@ -210,14 +210,16 @@ def test_no_link_can_run_code(tmp_path, link):
     import re
     body = page(tmp_path, "selenium/x/index.html").split("<article", 1)[1].split("</article>", 1)[0]
     for url in re.findall(r'href="([^"]*)"', body):
-        assert not re.match(r"(javascript|data|vbscript):", re.sub(r"[\x00-\x20]", "", h.unescape(url)), re.I), url
+        for _ in range(6):                                  # what a browser would read, and every deeper layer
+            assert not re.match(r"(javascript|data|vbscript):", re.sub(r"[\x00-\x20]", "", url), re.I), url
+            url = h.unescape(url)
 
 
 def test_ordinary_links_still_work(tmp_path):
-    make(tmp_path, {"Selenium/x.md": "[a](https://example.com/a?b=1&c=2#d) [m](mailto:a@b.c) [r](../01-waits/notes.md) [h](#part)"})
+    make(tmp_path, {"Selenium/x.md": "[a](https://example.com/a?b=1&c=2#d) [m](mailto:a@b.c) [r](../01-waits/notes.md) [h](#part) [q](https://example.com/?a=1&copy=2)"})
     build.build_site(tmp_path)
     html = page(tmp_path, "selenium/x/index.html")
-    for want in ('href="https://example.com/a?b=1&amp;c=2#d"', 'href="mailto:a@b.c"', 'href="../01-waits/notes.md"', 'href="#part"'):
+    for want in ('href="https://example.com/a?b=1&amp;c=2#d"', 'href="mailto:a@b.c"', 'href="../01-waits/notes.md"', 'href="#part"', "copy=2"):
         assert want in html
 
 

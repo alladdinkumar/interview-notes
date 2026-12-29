@@ -93,11 +93,8 @@ class _SafeLinks(Treeprocessor):
     def run(self, root):
         for el in root.iter():
             for attr in ("href", "src"):
-                if el.get(attr):
-                    # Browsers drop spaces and control characters before reading the scheme, so do the same first.
-                    url = re.sub(r"[\x00-\x20\x7f-\x9f]+", "", H.unescape(H.unescape(el.get(attr))))
-                    scheme = re.match(r"([^/?#]*?):", url)
-                    el.set(attr, "#" if scheme and scheme.group(1).lower() not in ("http", "https", "mailto") else url)
+                if el.get(attr) and not safe_link(el.get(attr)):
+                    el.set(attr, "#")
             if el.tag == "a" and re.match(r"https?:", el.get("href", "")):
                 el.set("rel", "noopener noreferrer")
 
@@ -152,6 +149,20 @@ def code_block(source, filename, status):
 
 
 DIRECTIVE = re.compile(r"^\{\{(code|diagram|solution|language-notes)(?::\s*(.+?))?\s*\}\}\s*$")
+
+
+def safe_link(url):
+    """False if the link has a scheme other than http, https or mailto, however many times it was encoded."""
+    while True:
+        # Browsers drop spaces and control characters before reading the scheme, so do the same.
+        url = re.sub(r"[\x00-\x20\x7f-\x9f]+", "", url)
+        scheme = re.match(r"([^/?#]*?):", url)
+        if scheme and scheme.group(1).lower() not in ("http", "https", "mailto"):
+            return False
+        decoded = H.unescape(url)
+        if decoded == url:
+            return True
+        url = decoded
 
 
 def beside(note, name):
