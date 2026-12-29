@@ -232,7 +232,7 @@
   },
   {
    "topic": "Kafka / messaging",
-   "section": "HLD",
+   "section": "API-Testing",
    "roles": 16,
    "percent": 18
   },
@@ -286,7 +286,7 @@
   },
   {
    "topic": "Go",
-   "section": "QA-Lead",
+   "section": "CI-CD-Cloud",
    "roles": 12,
    "percent": 13
   },

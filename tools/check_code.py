@@ -6,6 +6,8 @@ A file says in its first lines when it is special:
     check: none     a fragment that is not a program
     check: bash     a .sh file that can be run by itself. Lines "# = text" are its expected output (* fits anything)
     check: node     a .js or .ts file that Node.js can run by itself
+
+A Go program is run, and "x_test.go" is tested together with "x.go" (on Linux with the race detector).
 """
 import os
 import re
@@ -24,6 +26,27 @@ WARN = ["-Wall", "-Wextra", "-O1", "-pthread"]
 
 def compiler(name):
     return next((str(p) for p in ROOT.glob(f".tools/gcc/**/bin/{name}.exe")), None) or shutil.which(os.environ.get({"g++": "CXX", "gcc": "CC"}[name], name))
+
+
+def go_tool():
+    return next((str(p) for p in ROOT.glob(".tools/go/go/bin/go.exe")), None) or shutil.which("go")
+
+
+def run_go(path):
+    tested = path.with_name(path.stem + "_test.go")
+    if "package main" not in path.read_text(encoding="utf-8") and tested.is_file():
+        return "tested by their own test file", ""
+    go = go_tool()
+    if not go:                                              # on GitHub that must not pass unnoticed
+        return ("FAILED" if os.environ.get("CI") else "Go missing"), "Go is not installed"
+    env = dict(os.environ, GOTOOLCHAIN="local", GOPROXY="off")
+    if (ROOT / ".tools/go").is_dir():
+        env["GOCACHE"] = str(ROOT / ".tools/go-cache")
+    args = [go, "run", path.name]
+    if path.stem.endswith("_test"):
+        args = [go, "test", *(["-race"] if sys.platform == "linux" else []), path.name.replace("_test.go", ".go"), path.name]
+    code, out = run(args, cwd=path.parent, timeout=240, env=env)
+    return ("ran", "") if code == 0 else ("FAILED", out)
 
 
 def run(args, cwd=None, timeout=60, env=None, text_in=None):
@@ -86,6 +109,8 @@ def check(path):
                 return "FAILED", text
         code, out = run([node, "--no-warnings", "--check", "--input-type=module", "-"], text_in=text)
         return ("syntax", "") if code == 0 else ("FAILED", out)
+    if path.suffix == ".go":
+        return run_go(path)
     if path.suffix == ".sh":
         if kind == "bash" or (kind == "linux" and sys.platform == "linux"):
             return run_shell(path)
@@ -121,7 +146,7 @@ def check(path):
 
 def main():
     only = sys.argv[1:]
-    files = [p for p in sorted(ROOT.rglob("*")) if p.suffix in (".c", ".cpp", ".py", ".js", ".ts", ".sh") and not {".venv", ".tools", "tools", "tests", "site", "build", ".remember"} & set(p.relative_to(ROOT).parts)]
+    files = [p for p in sorted(ROOT.rglob("*")) if p.suffix in (".c", ".cpp", ".py", ".js", ".ts", ".sh", ".go") and not {".venv", ".tools", "tools", "tests", "site", "build", ".remember"} & set(p.relative_to(ROOT).parts)]
     files = [p for p in files if not only or any(o in p.relative_to(ROOT).as_posix() for o in only)]
     tally, bad = {}, []
     with ThreadPoolExecutor(max(2, min(6, (os.cpu_count() or 4) // 2))) as pool:

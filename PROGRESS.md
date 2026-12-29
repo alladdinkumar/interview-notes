@@ -29,24 +29,24 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **22. LLD-C++**: 14 topics, each class design with a diagram and a complete C++ program that checks itself
 - [x] **23. C++-Language**: 10 topics with programs that check themselves, two pictures (vtable, control block)
 - [x] **24. C-Language**: 9 topics with programs that check themselves, two pictures (memory layout, padding)
-- [ ] **25. Priority board**
+- [x] **25. Priority board**: front page table by demand, main notes first, and three topics added that job descriptions ask for
 - [ ] **26. Final check**
 
 ## Topics
 
 <!-- topics:start -->
-**245 of 245 topics finished, 2100 questions answered** (coding questions counted once).
+**248 of 248 topics finished, 2142 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
-| x | QA-Lead | 15 of 15 | 170 |
+| x | QA-Lead | 16 of 16 | 183 |
 | x | Perf-Testing | 13 of 13 | 157 |
 | x | Benchmarking | 6 of 6 | 58 |
 | x | AI | 12 of 12 | 153 |
-| x | API-Testing | 7 of 7 | 94 |
+| x | API-Testing | 8 of 8 | 110 |
 | x | Selenium | 10 of 10 | 104 |
 | x | Playwright | 8 of 8 | 75 |
-| x | CI-CD-Cloud | 7 of 7 | 98 |
+| x | CI-CD-Cloud | 8 of 8 | 111 |
 | x | SQL-Databases | 6 of 6 | 64 |
 | x | Python-Coding | 23 of 23 | 135 |
 | x | C++-Coding | 23 of 23 | 135 |
@@ -85,3 +85,5 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: LLD-C++ finished. One topic more than planned: vending machine, ATM and tic-tac-toe.
 - **29 Dec 2026**: C++-Language finished, with a hand-built vtable and a hand-built `shared_ptr` as practice.
 - **29 Dec 2026**: C-Language finished: all planned topics are written. Compared OS, networking, architecture and C with common question lists from the web and added what was missing: segmentation, demand paging, banker's algorithm, convoy effect, TLB shootdown, rules of coherence.
+- **29 Dec 2026**: Priority board corrected: it often named side notes first, and a note showed the highest percentage of any of its tags. Now the main topic counts. The board also showed gaps, so Kafka, Go and accessibility were added.
+- **29 Dec 2026**: Final check so far: 268 pages fit a phone, no broken link among 14,683, a fresh copy builds the same site. Found and fixed: aligned table columns did not show on the web pages. The k6 stress profile was run and its result written into the note.

@@ -71,6 +71,49 @@ def test_topic_page_has_title_keywords_and_hidden_answers(tmp_path):
     assert "<details class=\"qa\"" in html and "Why not sleep?" in html
 
 
+def test_aligned_table_columns_work_under_the_strict_page_policy(tmp_path):
+    table = "| Run | ms |\n|---|--:|\n| a | 12 |\n"
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD.replace("Text.", table)})
+    build.build_site(tmp_path)
+    html = page(tmp_path, "selenium/01-waits/index.html")
+    assert "style=" not in html                       # the policy blocks inline styles
+    assert '<td align="right">12</td>' in html
+
+
+ASKED = json.dumps({"roles": 10, "topics": [
+    {"topic": "CI/CD", "section": "CI-CD-Cloud", "roles": 8, "percent": 80},
+    {"topic": "SQL / databases", "section": "SQL-Databases", "roles": 3, "percent": 34}]})
+
+
+def tagged(title, jd):
+    return GOOD.replace("title: Waits", f"title: {title}\njd: {jd}")
+
+
+def test_priority_board_names_the_main_notes_first_and_no_title_twice(tmp_path):
+    make(tmp_path, {"_data/jd-priority.json": ASKED,
+                    "API-Testing/01-a/notes.md": tagged("Databases in API tests", "SQL / databases"),
+                    "Python-Coding/01-t/notes.md": tagged("Coding tasks", "SQL / databases"),
+                    "Selenium/01-t/notes.md": tagged("Coding tasks", "SQL / databases"),
+                    "SQL-Databases/01-x/notes.md": tagged("Pipelines", "CI/CD, SQL / databases"),
+                    "SQL-Databases/02-j/notes.md": tagged("Joins", "SQL / databases, CI/CD")})
+    build.build_site(tmp_path)
+    row = page(tmp_path, "index.html").split('scope="row">SQL / databases<')[1].split("</tr>")[0]
+    assert row.index(">Joins<") < row.index(">Pipelines<") < row.index(">Databases in API tests<")
+    assert row.count(">Coding tasks<") == 1
+
+
+def test_a_note_shows_the_demand_for_its_main_topic(tmp_path):
+    make(tmp_path, {"_data/jd-priority.json": ASKED, "SQL-Databases/02-j/notes.md": tagged("Joins", "SQL / databases, CI/CD")})
+    build.build_site(tmp_path)
+    assert "Asked for in 34% of target roles" in page(tmp_path, "sql-databases/02-j/index.html")
+
+
+def test_summary_has_no_gap_before_punctuation(tmp_path):
+    make(tmp_path, {"Selenium/01-waits/notes.md": GOOD.replace("Wait for a condition, never", "Wait for a **condition**, never")})
+    build.build_site(tmp_path)
+    assert "Wait for a condition, never" in page(tmp_path, "selenium/index.html")
+
+
 def test_print_version_shows_every_answer(tmp_path):
     make(tmp_path, {"Selenium/01-waits/notes.md": GOOD})
     docs = build.build_site(tmp_path)

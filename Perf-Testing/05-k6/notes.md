@@ -13,7 +13,9 @@ JavaScript scripts, Go engine · virtual user · scenario · executor · arrival
 ### A complete script
 {{code: shop.js}}
 
-Run against the practice server (in the JMeter topic's folder), the `load` profile gave: 1,001 journeys at 50.0 a second, 0% failed, order p95 22 ms, all thresholds passed. The `stress` profile goes past the server's limit of 200 orders a second, so its thresholds fail. That is the point of it.
+Run against the practice server (in the JMeter topic's folder), the `load` profile gave: 1,001 journeys at 50.0 a second, 0% failed, order p95 22 ms, all thresholds passed. The `stress` profile climbs to 300 a second, past the server's limit of 200 orders a second. Result: 4,132 journeys, **0% failed**, but order p95 1.54 s and p99 1.74 s, so the thresholds stop the run with exit code 99, and k6 reports 242 journeys that it could not start in time.
+
+The lesson for the interview: an overloaded server often does not return errors, it **queues**. Whoever only watches the error rate sees green.
 
 ### Executors
 | Executor | Model | Use |

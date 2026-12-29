@@ -32,7 +32,7 @@ from pygments.lexers import TextLexer, get_lexer_for_filename
 HERE = Path(__file__).resolve().parent.parent
 PRIVATE = {"data", "docs", "tools", "tests", "web", "site", "build", "node_modules", "__pycache__"}
 ROOT_FILES = {"README.md", "PLAN.md", "PROGRESS.md", "CLAUDE.md"}
-CODE_EXT = {".c", ".h", ".cpp", ".hpp", ".py", ".java", ".js", ".ts", ".sh", ".sql", ".yml", ".yaml", ".json", ".jmx", ".txt", ".groovy", ".tf", ".feature", ".robot", ".xml"}
+CODE_EXT = {".c", ".go", ".h", ".cpp", ".hpp", ".py", ".java", ".js", ".ts", ".sh", ".sql", ".yml", ".yaml", ".json", ".jmx", ".txt", ".groovy", ".tf", ".feature", ".robot", ".xml"}
 PRIORITY = {1: "Learn first", 2: "Learn next", 3: "If time allows"}
 
 
@@ -139,7 +139,7 @@ def code_status(text, suffix):
         return "Run and tested on Linux"
     if suffix == ".sql" and "checked: sqlite" in text[:400]:     # by SQL-Databases/run_sql.py
         return "Run and tested on SQLite"
-    if suffix not in (".c", ".cpp", ".py"):                  # only these are run by tools/check_code.py
+    if suffix not in (".c", ".cpp", ".py", ".go"):                  # only these are run by tools/check_code.py
         return "Syntax checked" if suffix in (".js", ".ts", ".sh") else ""
     head = "\n".join(text.split("\n")[:12])
     m = re.search(r"check:\s*(syntax|none|linux)", head)
@@ -348,6 +348,7 @@ def up(slug):
 
 def shell(title, slug, nav, main, *, extra=""):
     r = up(slug)
+    main = re.sub(r' style="text-align: (left|right|center);"', r' align="\1"', main)    # inline styles are blocked
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{H.escape(title)}</title>
@@ -377,10 +378,22 @@ def side_nav(notes, sections, current, order):
     return f'<nav class="side" aria-label="Folders"><details open><summary>Folders</summary><ul>{"".join(items)}</ul></details></nav>'
 
 
+def asked_for(note, jd):
+    """The topics from the job descriptions that this note serves, the main one first."""
+    return [n for n in (x.strip() for x in note.meta.get("jd", "").split(",")) if n in jd]
+
+
 def demand(note, jd):
-    names = [x.strip() for x in note.meta.get("jd", "").split(",") if x.strip()]
-    pcts = [jd[n]["percent"] for n in names if n in jd]
-    return max(pcts) if pcts else None
+    names = asked_for(note, jd)
+    return jd[names[0]]["percent"] if names else None
+
+
+def study_first(topic, notes, jd):
+    """Notes from the topic's own folder first, then those that name it early. No title twice."""
+    hits = [n for n in notes if topic["topic"] in asked_for(n, jd)]
+    hits.sort(key=lambda n: (n.folder[0] != topic.get("section"), asked_for(n, jd).index(topic["topic"]), priority(n) or 9))
+    seen = set()
+    return [n for n in hits if not (n.title in seen or seen.add(n.title))]
 
 
 def priority(note):
@@ -448,14 +461,17 @@ def home_page(notes, sections, order, jd, roles):
         cards.append(f"<h2>{H.escape(group)}</h2><ul class=cards>{''.join(cells)}</ul>")
     board = []
     for t in jd.values():
-        hits = [n for n in notes if t["topic"] in [x.strip() for x in n.meta.get("jd", "").split(",")]]
+        hits = study_first(t, notes, jd)
         if not hits or t["percent"] < 10:
             continue
         links = " ".join(f'<a href="{quote(n.slug)}/index.html">{H.escape(n.title)}</a>' for n in hits[:4])
+        own = [n for n in hits if n.folder[0] == t.get("section")]
+        if len(own) > 4:
+            links += f' <a href="{quote(slugify(t["section"]))}/index.html"><b>All of {H.escape(sections.get(t["section"], {}).get("title", t["section"]))}</b></a>'
         board.append(f'<tr><th scope="row">{H.escape(t["topic"])}</th><td class="bar"><meter min="0" max="100" value="{t["percent"]}"></meter> {t["percent"]}%</td><td>{links}</td></tr>')
     table = (f'<h2 id="demand">What the roles ask for</h2><p>Counted across {roles} saved QA, SDET and test lead job descriptions. Start at the top.</p>'
              f'<div class="scroll"><table class="demand"><thead><tr><th>Topic</th><th>Roles</th><th>Study</th></tr></thead><tbody>{"".join(board)}</tbody></table></div>') if board else ""
-    main = ('<h1>Interview notes for a QA lead in performance testing</h1><p class="lede">Read the 30-second answer aloud, open the questions one at a time, then read the detail you missed.</p>'
+    main = ('<h1>Interview notes for a QA lead in performance testing</h1><p class="lede">Read the 30-second answer aloud, open the questions one at a time, then read the detail you missed. Short of time? <a href="#demand">Start with what the roles ask for</a>.</p>'
             + "".join(cards) + table)
     return shell("Interview Notes", "", "", main)
 
@@ -530,6 +546,7 @@ def build_site(root, out=None, strict=True):
         render_note(n)
         quick = dict(split_h2(n.body)).get("30-second answer") or n.body
         plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", render(re.sub(r"(?m)^\{\{.*\}\}$", "", quick))[0]))
+        plain = re.sub(r"\s+([.,;:?!)])", r"\1", plain)
         n.summary = re.split(r"(?<=[.?!])\s", H.unescape(plain).strip())[0][:200]
     present = {n.folder[0] for n in notes}
     order = [s for s in sections if s in present] + sorted(present - set(sections), key=str.lower)

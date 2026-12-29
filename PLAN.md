@@ -116,11 +116,11 @@ file) and `tools/export_diagrams.py` (make its picture). Include blank templates
 
 | Step | Folder | Topics |
 |---|---|---|
-| 6 | QA-Lead | what the industry wants, test strategy, test design, framework design, automation pyramid and shift-left, defects and root cause, metrics and release gates, flaky tests, test data and environments, security testing, BDD and Robot Framework, agile and estimation, leadership and people, behavioural stories, scenario questions |
+| 6 | QA-Lead | what the industry wants, test strategy, test design, framework design, automation pyramid and shift-left, defects and root cause, metrics and release gates, flaky tests, test data and environments, security testing, BDD and Robot Framework, agile and estimation, leadership and people, behavioural stories, scenario questions, accessibility |
 | 7 | Perf-Testing | fundamentals, workload modelling, metrics and percentiles, JMeter, k6, Locust and other tools, monitoring, finding bottlenecks, performance in CI and SLOs, resilience and chaos, capacity planning, reporting and leading, scenario questions |
 | 8 | AI | LLM basics, prompts and context, RAG, agents, MCP and tool calling, evaluating LLMs, testing RAG and agents, AI security, using AI in QA, performance of AI systems, machine learning basics, AI system design |
-| 9 | API-Testing | HTTP and REST, pytest API framework, authentication, schema and contract tests, GraphQL and gRPC, mocking and async, scenario questions |
-| 10 | CI-CD-Cloud | Git, pipelines, Jenkins and GitHub Actions, Docker, Kubernetes, AWS, infrastructure as code |
+| 9 | API-Testing | HTTP and REST, pytest API framework, authentication, schema and contract tests, GraphQL and gRPC, mocking and async, scenario questions, Kafka and events |
+| 10 | CI-CD-Cloud | Git, pipelines, Jenkins and GitHub Actions, Docker, Kubernetes, AWS, infrastructure as code, Go for testers |
 | 11 | C-Coding, C++-Coding, Python-Coding | the same techniques in all three (below) |
 | 12 | Python-Language | core, functions and decorators, OOP, iterators and generators, memory, concurrency, errors and files, pytest, tricky output |
 | 13 | Selenium | architecture, locators, waits, page objects, framework with pytest, Grid, hard interactions, core Java, Java with TestNG, mobile with Appium |
