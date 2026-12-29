@@ -284,3 +284,27 @@ def test_keywords_keep_bold_words_inside_them():
 def test_go_code_is_indented_by_four_columns():
     out = build.code_block("func f() {\n\treturn\n}\n", "x.go", "")
     assert "\t" not in out and re.search(r"\n(<span[^>]*>)?    ", out)
+
+
+DOT = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360f8cfc0f01f0005000201a5f645400000000049454e44ae426082")
+
+
+def test_a_picture_beside_a_note_is_shown_and_printed(tmp_path):
+    make(tmp_path, {"My-Notes/a.md": "# A\n\nLook: ![my shot](my%20shot.png)\n"})
+    (tmp_path / "My-Notes/my shot.png").write_bytes(DOT)
+    doc = next(d for d in build.build_site(tmp_path) if d.beside)
+    assert '<img src="my%20shot.png" alt="my shot">' in page(tmp_path, "my-notes/a/index.html")
+    assert (tmp_path / "site/my-notes/a/my shot.png").read_bytes() == DOT
+    assert (tmp_path / "My-Notes").resolve().as_uri() + "/my%20shot.png" in doc.html
+    before = build.fingerprint(tmp_path, doc)
+    (tmp_path / "My-Notes/my shot.png").write_bytes(DOT + b"x")
+    assert build.fingerprint(tmp_path, doc) != before
+
+
+@pytest.mark.parametrize("link", ["gone.png", "https://example.com/x.png", "../Selenium/other.png", "notes.svg"])
+def test_a_picture_that_cannot_be_shown_is_named_and_never_stops_the_site(tmp_path, link):
+    make(tmp_path, {"My-Notes/a.md": f"# A\n\n![shot]({link})\n", "Selenium/other.png": "x", "My-Notes/notes.svg": "<svg/>"})
+    doc = next(d for d in build.build_site(tmp_path) if d.beside)
+    for html in (page(tmp_path, "my-notes/a/index.html"), doc.html):
+        assert f'<span class="missing">Picture not shown: {link}</span>' in html
+        assert "<img" not in html.split("<main>")[-1]

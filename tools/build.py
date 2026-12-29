@@ -20,7 +20,7 @@ import shutil
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 import markdown
 from markdown.extensions import Extension
@@ -53,6 +53,7 @@ class Note:
     html: str = ""
     print_html: str = ""
     toc: list = field(default_factory=list)
+    files: list = field(default_factory=list)       # pictures beside the note
     summary: str = ""
     strict: bool = True             # stop the build on a mistake, or show it on the page
 
@@ -248,6 +249,23 @@ def chips(md_text):
     return '<ul class="chips">' + "".join(f"<li>{re.sub(r'^<p>|</p>$', '', render(w)[0])}</li>" for w in words) + "</ul>"
 
 
+PICTURES = (".png", ".jpg", ".jpeg", ".gif", ".webp")
+
+
+def pictures(note, html):
+    """Show a picture that lies beside the note. Name any other in words, so that one bad link cannot stop the site."""
+    def show(m):
+        src, alt = (H.unescape((re.search(rf' {a}="([^"]*)"', m.group(0)) or ["", ""])[1]) for a in ("src", "alt"))
+        path = beside(note, unquote(src))
+        if path and path.suffix.lower() in PICTURES:
+            note.files.append(path)
+            return f'<span class="diagram"><img src="@@ASSET@@{quote(path.relative_to(note.code_dir.resolve()).as_posix())}" alt="{H.escape(alt)}"></span>'
+        if note.strict:
+            raise NoteError(f"{'/'.join(note.folder)}/{note.path.name}: no picture {src} beside the note")
+        return f'<span class="missing">Picture not shown: {H.escape(src)}</span>'
+    return re.sub(r"<img\b(?![^>]*@@ASSET@@)[^>]*>", show, html)
+
+
 def render_note(note):
     """Screen HTML hides answers until tapped. Print HTML shows them all."""
     text, blocks = expand(note, note.body)
@@ -279,8 +297,8 @@ def render_note(note):
             screen.append(piece), paper.append(piece)
         if head:
             note.toc.append((slugify(head), head))
-    note.html = fill("\n".join(screen), blocks)
-    note.print_html = fill("\n".join(paper), blocks)
+    note.html = fill(pictures(note, "\n".join(screen)), blocks)
+    note.print_html = fill(pictures(note, "\n".join(paper)), blocks)
 
 
 def _split(text, marker):
@@ -566,6 +584,10 @@ def build_site(root, out=None, strict=True):
                 src = beside(n, name + ext)
                 if src:
                     shutil.copy2(src, out / n.slug / src.name)
+        for src in n.files:
+            copy = out / n.slug / src.relative_to(n.code_dir.resolve())
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, copy)
     for name in order:
         write(f"{slugify(name)}/index.html", section_page(name, notes, sections, order, jd))
     write("index.html", home_page(notes, sections, order, jd, data["roles"]))
@@ -599,9 +621,9 @@ def build_site(root, out=None, strict=True):
 def fingerprint(root, doc):
     """Same on every machine: the page content, without this machine's folder paths."""
     text = doc.html.replace(Path(root).resolve().as_uri(), "")
-    for svg in re.findall(r'<img src="(/[^"]+\.svg)"', text):
-        from urllib.parse import unquote
-        text += hashlib.sha256(read(Path(root) / unquote(svg).lstrip("/")).encode()).hexdigest()
+    for src in re.findall(r'<img src="(/[^"]+)"', text):
+        file = Path(root) / unquote(src).lstrip("/")
+        text += hashlib.sha256(read(file).encode() if file.suffix == ".svg" else file.read_bytes()).hexdigest()
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:20]
 
 

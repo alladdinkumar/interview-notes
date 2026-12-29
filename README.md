@@ -13,6 +13,7 @@ Every topic is a folder with a `notes.md` (edit this) and a `notes.pdf` (read th
   token pasted in once. The page explains how.
 - **On this computer:** make a folder, put a `.md` file in it, then double-click `Build.bat`.
 - New folders and notes appear on the site and get a PDF without any setup.
+- **Pictures:** put the file beside the note and write `![what it shows](name.png)`.
 
 ## Work on it
 

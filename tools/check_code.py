@@ -147,7 +147,7 @@ def check(path):
 
 def main():
     only = sys.argv[1:]
-    files = [p for p in sorted(ROOT.rglob("*")) if p.suffix in (".c", ".cpp", ".py", ".js", ".ts", ".sh", ".go") and not {".venv", ".tools", "tools", "tests", "site", "build", ".remember"} & set(p.relative_to(ROOT).parts)]
+    files = [p for p in sorted(ROOT.rglob("*")) if p.suffix in (".c", ".cpp", ".py", ".js", ".ts", ".sh", ".go") and not {".venv", ".tools", ".claude", "tools", "tests", "site", "build", ".remember"} & set(p.relative_to(ROOT).parts)]
     files = [p for p in files if not only or any(o in p.relative_to(ROOT).as_posix() for o in only)]
     tally, bad = {}, []
     with ThreadPoolExecutor(max(2, min(6, (os.cpu_count() or 4) // 2))) as pool:
