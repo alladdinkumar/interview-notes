@@ -11,7 +11,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [ ] **4. Add notes from anywhere**: note page written and tested against a stand-in for GitHub, live test pending
 - [x] **5. draw.io pictures**: a few lines of text become an editable `.drawio` file and its picture
 - [x] **6. QA-Lead**: 15 topics
-- [ ] **7. Perf-Testing**
+- [x] **7. Perf-Testing**: 13 topics, with a practice server and working JMeter, k6 and Locust scripts
 - [ ] **8. AI**
 - [ ] **9. API-Testing**
 - [ ] **10. CI-CD-Cloud**
@@ -35,12 +35,12 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**18 of 241 topics finished, 175 questions answered** (coding questions counted once).
+**31 of 241 topics finished, 332 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
 | x | QA-Lead | 15 of 15 | 170 |
-|   | Perf-Testing | 0 of 13 | 0 |
+| x | Perf-Testing | 13 of 13 | 157 |
 |   | Benchmarking | 0 of 6 | 0 |
 |   | AI | 0 of 12 | 0 |
 |   | API-Testing | 0 of 7 | 0 |
@@ -67,3 +67,5 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: Counted the job descriptions. API testing (76%), CI/CD (84%), SQL (34%) and AI had no folder, so they were added.
 - **29 Dec 2026**: Builder, checker, note page and PDFs working. Code font no longer merges `!=` and `<=` into one symbol.
 - **29 Dec 2026**: QA-Lead finished. The link check now decodes a link fully before trusting it, after a security review found a triple-encoded link would pass.
+- **29 Dec 2026**: Perf-Testing finished. The JMeter plan, k6 script and Locust file were run against the practice server. All of them found its limit of about 195 orders a second or stayed below it as planned.
+- **29 Dec 2026**: PDF code blocks still merged `<=` into one symbol, and long code left pages half empty. Both fixed, with a test that reads the printed PDF.

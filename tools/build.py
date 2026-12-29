@@ -132,7 +132,9 @@ def regions(text):
     return {k: "\n".join(v).strip("\n") for k, v in out.items()}
 
 
-def code_status(text):
+def code_status(text, suffix):
+    if suffix not in (".c", ".cpp", ".py"):                  # only these are run by tools/check_code.py
+        return "Syntax checked" if suffix in (".js", ".ts", ".sh") else ""
     head = "\n".join(text.split("\n")[:12])
     m = re.search(r"check:\s*(syntax|none|linux)", head)
     return {"syntax": "Syntax checked", "none": "", "linux": "Run and tested on Linux"}.get(m.group(1)) if m else "Run and tested"
@@ -145,7 +147,7 @@ def code_block(source, filename, status):
         lexer = TextLexer()
     body = highlight(source.rstrip() + "\n", lexer, HtmlFormatter(cssclass="code"))
     label = f'<figcaption><span>{H.escape(filename)}</span>{f"<em>{status}</em>" if status else ""}</figcaption>'
-    return f'<figure class="source">{label}{body}</figure>'
+    return f'<figure class="source{" long" if body.count(chr(10)) > 38 else ""}">{label}{body}</figure>'
 
 
 DIRECTIVE = re.compile(r"^\{\{(code|diagram|solution|language-notes)(?::\s*(.+?))?\s*\}\}\s*$")
@@ -206,9 +208,9 @@ def expand(note, text):
                 if region not in found:
                     problem(f"{where}: {filename} has no part named {region}")
                     continue
-                put(code_block(found[region], path.name, code_status(source)))
+                put(code_block(found[region], path.name, code_status(source, path.suffix)))
             else:
-                put(code_block("\n".join(l for l in source.split("\n") if not REGION.match(l) and "check:" not in l), path.name, code_status(source)))
+                put(code_block("\n".join(l for l in source.split("\n") if not REGION.match(l) and "check:" not in l), path.name, code_status(source, path.suffix)))
         elif kind == "diagram":
             svg, drawio = beside(note, f"{arg}.svg"), beside(note, f"{arg}.drawio")
             if not svg:
@@ -222,7 +224,7 @@ def expand(note, text):
                 if src.suffix in (".c", ".cpp", ".py"):
                     source = read(src)
                     if arg in regions(source):
-                        found = code_block(regions(source)[arg], src.name, code_status(source))
+                        found = code_block(regions(source)[arg], src.name, code_status(source, src.suffix))
                         break
             put(found or f'<p class="missing">Not solved in {H.escape(note.language or "this language")} here. The other coding folders have it.</p>')
     return "\n".join(out), blocks

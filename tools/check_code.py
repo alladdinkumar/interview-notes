@@ -22,8 +22,8 @@ def compiler(name):
     return next((str(p) for p in ROOT.glob(f".tools/gcc/**/bin/{name}.exe")), None) or shutil.which(os.environ.get({"g++": "CXX", "gcc": "CC"}[name], name))
 
 
-def run(args, cwd=None, timeout=60, env=None):
-    p = subprocess.run(args, cwd=cwd, capture_output=True, text=True, errors="replace", timeout=timeout, env=env)
+def run(args, cwd=None, timeout=60, env=None, text_in=None):
+    p = subprocess.run(args, cwd=cwd, input=text_in, encoding="utf-8", capture_output=True, errors="replace", timeout=timeout, env=env)
     return p.returncode, (p.stdout + p.stderr).strip()
 
 
@@ -33,6 +33,13 @@ def check(path):
     kind = m.group(1) if m else "run"
     if kind == "none":
         return "skipped", ""
+    if path.suffix in (".js", ".ts"):                       # test scripts for k6 and Playwright, which need a server or browser
+        node = [shutil.which("node") or "node", "--check", "--input-type=module" + ("-typescript" if path.suffix == ".ts" else ""), "-"]
+        code, out = run(node, text_in=path.read_text(encoding="utf-8"))
+        return ("syntax", "") if code == 0 else ("FAILED", out)
+    if path.suffix == ".sh":
+        code, out = run([shutil.which("bash") or "bash", "-n"], text_in=path.read_text(encoding="utf-8"))
+        return ("syntax", "") if code == 0 else ("FAILED", out)
     if path.suffix == ".py":
         if kind == "syntax":
             try:
@@ -63,7 +70,7 @@ def check(path):
 
 def main():
     only = sys.argv[1:]
-    files = [p for p in sorted(ROOT.rglob("*")) if p.suffix in (".c", ".cpp", ".py") and not {".venv", ".tools", "tools", "tests", "site", "build", ".remember"} & set(p.relative_to(ROOT).parts)]
+    files = [p for p in sorted(ROOT.rglob("*")) if p.suffix in (".c", ".cpp", ".py", ".js", ".ts", ".sh") and not {".venv", ".tools", "tools", "tests", "site", "build", ".remember"} & set(p.relative_to(ROOT).parts)]
     files = [p for p in files if not only or any(o in p.relative_to(ROOT).as_posix() for o in only)]
     tally, bad = {}, []
     with ThreadPoolExecutor(max(2, min(6, (os.cpu_count() or 4) // 2))) as pool:
