@@ -27,7 +27,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **20. Computer-Architecture**: 8 topics with small simulations of a pipeline, a cache, MESI and branch prediction
 - [x] **21. HLD**: 16 topics, each design with a draw.io file, the order of drawing with what to say, and code for its core
 - [x] **22. LLD-C++**: 14 topics, each class design with a diagram and a complete C++ program that checks itself
-- [ ] **23. C++-Language**
+- [x] **23. C++-Language**: 10 topics with programs that check themselves, two pictures (vtable, control block)
 - [ ] **24. C-Language**
 - [ ] **25. Priority board**
 - [ ] **26. Final check**
@@ -35,7 +35,7 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**226 of 245 topics finished, 1869 questions answered** (coding questions counted once).
+**236 of 245 topics finished, 1991 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
@@ -52,7 +52,7 @@ pass the checker, so it cannot say something is done when it is not.
 | x | C++-Coding | 23 of 23 | 135 |
 | x | C-Coding | 23 of 23 | 135 |
 | x | Python-Language | 9 of 9 | 107 |
-|   | C++-Language | 0 of 10 | 0 |
+| x | C++-Language | 10 of 10 | 122 |
 |   | C-Language | 0 of 9 | 0 |
 | x | HLD | 16 of 16 | 158 |
 | x | LLD-C++ | 14 of 14 | 133 |
@@ -83,3 +83,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: Computer-Architecture finished.
 - **29 Dec 2026**: HLD finished. One topic more than planned: shorter answers for ten further designs.
 - **29 Dec 2026**: LLD-C++ finished. One topic more than planned: vending machine, ATM and tic-tac-toe.
+- **29 Dec 2026**: C++-Language finished, with a hand-built vtable and a hand-built `shared_ptr` as practice.
