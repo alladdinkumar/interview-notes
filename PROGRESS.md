@@ -12,7 +12,7 @@ pass the checker, so it cannot say something is done when it is not.
 - [x] **5. draw.io pictures**: a few lines of text become an editable `.drawio` file and its picture
 - [x] **6. QA-Lead**: 15 topics
 - [x] **7. Perf-Testing**: 13 topics, with a practice server and working JMeter, k6 and Locust scripts
-- [ ] **8. AI**
+- [x] **8. AI**: 12 topics, each with an offline example that runs without any paid model
 - [ ] **9. API-Testing**
 - [ ] **10. CI-CD-Cloud**
 - [ ] **11. Python-Coding, C++-Coding, C-Coding**
@@ -35,14 +35,14 @@ pass the checker, so it cannot say something is done when it is not.
 ## Topics
 
 <!-- topics:start -->
-**31 of 241 topics finished, 332 questions answered** (coding questions counted once).
+**43 of 241 topics finished, 485 questions answered** (coding questions counted once).
 
 | Done | Folder | Topics | Questions |
 |:-:|---|---|---|
 | x | QA-Lead | 15 of 15 | 170 |
 | x | Perf-Testing | 13 of 13 | 157 |
 |   | Benchmarking | 0 of 6 | 0 |
-|   | AI | 0 of 12 | 0 |
+| x | AI | 12 of 12 | 153 |
 |   | API-Testing | 0 of 7 | 0 |
 |   | Selenium | 0 of 9 | 0 |
 |   | Playwright | 0 of 7 | 0 |
@@ -69,3 +69,4 @@ pass the checker, so it cannot say something is done when it is not.
 - **29 Dec 2026**: QA-Lead finished. The link check now decodes a link fully before trusting it, after a security review found a triple-encoded link would pass.
 - **29 Dec 2026**: Perf-Testing finished. The JMeter plan, k6 script and Locust file were run against the practice server. All of them found its limit of about 195 orders a second or stayed below it as planned.
 - **29 Dec 2026**: PDF code blocks still merged `<=` into one symbol, and long code left pages half empty. Both fixed, with a test that reads the printed PDF.
+- **29 Dec 2026**: AI finished. MCP facts were read from the 2026-07-28 specification, security lists from the OWASP 2026 LLM list and the agentic list.
